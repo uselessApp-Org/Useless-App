@@ -25,6 +25,7 @@ public class MongodbUserService
         _user.Indexes.CreateOne(indexModel);
     }
 
+
     public async Task<string?> GetRandomDisplayNameAsync(string currentUsername)
     {
         var displayNames = await _user
@@ -52,10 +53,6 @@ public class MongodbUserService
                 return (null, null);
             }
 
-
-
-
-
             var rehash = BCrypt.Net.BCrypt.HashPassword(password);
 
             Console.WriteLine($"New Hash: {rehash}");
@@ -63,14 +60,10 @@ public class MongodbUserService
             bool isvalid = BCrypt.Net.BCrypt.Verify(password, user.Password);
 
             Console.WriteLine($"Valid: {isvalid}");
-
-
             Console.WriteLine($"Password valid: {isvalid}");
 
             if (!isvalid)
                 return (null, null);
-
-
 
             var randomDisplayName = await GetRandomDisplayNameAsync(username);
 
@@ -150,6 +143,8 @@ public class MongodbUserService
         var ub = Builders<User>.Update;
         var updates = new List<UpdateDefinition<User>>();
 
+        // CalcEnters only counts presses since the last save (Stats.Reset() zeroes it),
+        // so it must be added to the stored total, not overwrite it.
         if (stats.CalcEnters > 0)
             updates.Add(ub.Inc(u => u.Enters, stats.CalcEnters));
         if (!string.IsNullOrEmpty(stats.LastExpression))
@@ -162,6 +157,10 @@ public class MongodbUserService
             updates.Add(ub.Set(u => u.Latitude, stats.Latitude));
         if (stats.Longitude != 0.0f)
             updates.Add(ub.Set(u => u.Longitude, stats.Longitude));
+        if (!string.IsNullOrEmpty(stats.LastWordSearched))
+            updates.Add(ub.Set(u => u.LastWordSearched, stats.LastWordSearched));
+        if (!string.IsNullOrEmpty(stats.LastDefinition))
+            updates.Add(ub.Set(u => u.LastDefinition, stats.LastDefinition));
         // add more stats here
 
         if (updates.Count == 0)
@@ -192,7 +191,6 @@ public class MongodbUserService
     }
     public async Task UpdateUsersAsync()
     {
-
         var filter = Builders<User>.Filter.Or(
             Builders<User>.Filter.Exists("LastWordSearched", false),
             Builders<User>.Filter.Exists("LastDefinition", false),
@@ -207,12 +205,9 @@ public class MongodbUserService
             .Set(u => u.LastMovieRecommended, "")
             .Set(u => u.LastMoviePoster, "");
 
-
         var before = await _user
             .Find(u => u.Username == "test")
             .FirstOrDefaultAsync();
-
-
 
         var result = await _user.UpdateManyAsync(filter, update);
 
@@ -220,10 +215,32 @@ public class MongodbUserService
             .Find(u => u.Username == "test")
             .FirstOrDefaultAsync();
 
-
-
-
         Console.WriteLine($"Updated {result.ModifiedCount} users.");
     }
 
+    /// <summary>
+    /// This function will be used to get any data we want displayed on
+    /// the home page
+    /// </summary>
+    /// <returns></returns>
+    public async Task UpdateGlobalUser()
+    {
+        int totalNums = 0; // add the variable you want
+
+        var filter = Builders<User>.Filter.Empty;
+        var result = _user.Find(filter).ToList();
+
+        foreach(User curUser in result)
+        {
+            if(curUser.Username != "Default")
+                totalNums += curUser.Enters; // add something like this to update your data
+        }
+
+        if (totalNums == 0)
+            return;
+
+        var update = Builders<User>.Update.Set(u => u.Enters, totalNums); // add new stats to this
+
+        await _user.UpdateOneAsync(u => u.Username == "Default", update);
+    }
 }
