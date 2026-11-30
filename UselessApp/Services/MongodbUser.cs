@@ -226,10 +226,8 @@ public class MongodbUserService
         }
 
         if (totalNums == 0)
-            return; // Nothing to save (Mongo rejects an empty update).
+            return;
 
-        // This is a recomputed total, so it is $set directly rather than going through
-        // UpdateUserStatsAsync (which $inc's Enters for per-session counts).
         var update = Builders<User>.Update.Set(u => u.Enters, totalNums); // add new stats to this
 
         await _user.UpdateOneAsync(u => u.Username == "Default", update);
