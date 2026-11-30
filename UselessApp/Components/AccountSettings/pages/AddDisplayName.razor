@@ -1,7 +1,7 @@
 @page "/AddDisplayName"
 @using UselessApp.Services
  
- @using Microsoft.AspNetCore.Components 
+@using Microsoft.AspNetCore.Components
 @inject MongodbUserService MongodbUser
 @inject DisplayNameService DisplayNameService
 @inject NavigationManager nav
@@ -12,7 +12,7 @@
 
 <h2>Change Display Name</h2>
 
-<div class ="DisplayNameForm">
+<div class="DisplayNameForm">
     <label for="displayName">New Display Name</label>
     <input type="text" class="form-control" id="displayName" @bind="newDisplayName" />
 </div>
@@ -26,11 +26,7 @@
     public string? Username { get; set; }
 
     private string newDisplayName = string.Empty;
-
-    protected override void OnParametersSet()
-    {
-        Console.WriteLine($"Username received: {Username}");
-    }
+   
 
     private async Task ChangeDisplayName()
     {
@@ -40,12 +36,14 @@
             await MongodbUser.ChangeDisplayNameAsync(
                 Username,
                 newDisplayName);
-
+            await DisplayNameService.SetUserAsync(
+Username,
+newDisplayName,
+newDisplayName);
             await DisplayNameService.SetDisplayNameAsync(newDisplayName);
+            await DisplayNameService.LoadUserAsync();
 
-            Console.WriteLine($"Username: {Username}");
-            Console.WriteLine($"Display name changed to: {newDisplayName}");
-
+            
             nav.NavigateTo("/");
         }
     }
