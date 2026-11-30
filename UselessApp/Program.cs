@@ -70,7 +70,7 @@ builder.Services.AddHttpClient<GeoLocationService>();
 builder.Services.AddHttpClient<WeatherService>();
 builder.Services.AddHttpClient<RandomUSCoordsService>();
 builder.Services.AddHttpClient<RainViewerService>();
-builder.Services.AddHttpClient<GeminiService>();
+builder.Services.AddHttpClient<OpenAIService>();
 
 builder.Services.AddHttpClient<MerriamAPI>();
 builder.Services.AddHttpClient<UrbanAPI>();
