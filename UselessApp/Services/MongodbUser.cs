@@ -132,8 +132,10 @@ public class MongodbUserService
         var ub = Builders<User>.Update;
         var updates = new List<UpdateDefinition<User>>();
 
+        // CalcEnters only counts presses since the last save (Stats.Reset() zeroes it),
+        // so it must be added to the stored total, not overwrite it.
         if (stats.CalcEnters > 0)
-            updates.Add(ub.Set(u => u.Enters, stats.CalcEnters));
+            updates.Add(ub.Inc(u => u.Enters, stats.CalcEnters));
         if (!string.IsNullOrEmpty(stats.LastExpression))
             updates.Add(ub.Set(u => u.LastExpression, stats.LastExpression));
         if (!string.IsNullOrEmpty(stats.LastResult))
@@ -223,10 +225,11 @@ public class MongodbUserService
                 totalNums += curUser.Enters; // add something like this to update your data
         }
 
-        UserStatsService updateDefaultUser = new UserStatsService();
+        if (totalNums == 0)
+            return;
 
-        updateDefaultUser.CalcEnters = totalNums; // add new stats to this
+        var update = Builders<User>.Update.Set(u => u.Enters, totalNums); // add new stats to this
 
-        await UpdateUserStatsAsync("Default", updateDefaultUser);
+        await _user.UpdateOneAsync(u => u.Username == "Default", update);
     }
 }
