@@ -1,6 +1,6 @@
 .current-name {
     text-align: center;
-    color: var(--sidebar-text);
+    color: var(--emphasis);
     margin-bottom: 15px;
     font-size: 2rem;
 }
@@ -26,7 +26,7 @@
 }
 
 .DisplayNameForm label {
-    color: var(--sidebar-text);
+    color: var(--emphasis);
     font-weight: 600;
 }
 

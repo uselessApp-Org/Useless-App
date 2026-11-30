@@ -1,0 +1,93 @@
+.username-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--background);
+}
+
+.username-check {
+    max-width: 500px;
+    margin: 80px auto;
+    padding: 30px;
+    background-color: var(--sidebar);
+    border: 1px solid var(--sidebar-text);
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.username-check .h1 {
+    color: var(--emphasis);
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.username-check p {
+    color: var(--sidebar-text);
+    margin-bottom: 20px;
+}
+
+.username-check label {
+    display: block;
+    text-align: left;
+    color: var(--sidebar-text);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.username-check .form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--sidebar-text);
+    border-radius: 8px;
+    background-color: var(--navbar);
+    color: var(--sidebar-text);
+    transition: border-color 0.2s ease;
+}
+
+.username-check .form-control:focus {
+    outline: none;
+    border-color: var(--emphasis);
+    box-shadow: 0 0 8px rgba(168, 85, 247, 0.4);
+}
+
+.username-check .btn {
+    margin: 10px 5px 0 5px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.username-check .btn-primary {
+    background-color: var(--emphasis);
+    color: var(--sidebar);
+}
+
+.username-check .btn-primary:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.username-check .btn-secondary {
+    background-color: transparent;
+    color: var(--sidebar-text);
+    border: 1px solid var(--sidebar-text);
+}
+
+.username-check .btn-secondary:hover {
+    background-color: var(--sidebar-text);
+    color: var(--sidebar);
+}
+
+.error-text {
+    margin-top: 15px;
+    color: #ff6b6b;
+    font-weight: 600;
+    background-color: rgba(255, 107, 107, 0.1);
+    border: 1px solid rgba(255, 107, 107, 0.4);
+    border-radius: 8px;
+    padding: 10px;
+}
