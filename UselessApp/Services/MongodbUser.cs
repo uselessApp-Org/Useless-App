@@ -86,6 +86,16 @@ public class MongodbUserService
     {
         return await _user.Find(u => u.Username == username).FirstOrDefaultAsync();
     }
+
+               public async Task<bool> IsGoogleUserAsync(string username)
+{
+    var user = await _user
+        .Find(u => u.Username == username)
+        .FirstOrDefaultAsync();
+
+    return !string.IsNullOrEmpty(user?.GoogleId);
+}
+
     public async Task<User> AddUserAsync(User user)
     {
         if (await UserExistsAsync(user.Username))

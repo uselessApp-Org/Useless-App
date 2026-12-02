@@ -12,7 +12,7 @@
 
 <h2>Change Display Name</h2>
 
-<div class ="DisplayNameForm">
+<div class="DisplayNameForm">
     <label for="displayName">New Display Name</label>
     <input type="text" class="form-control" id="displayName" @bind="newDisplayName" />
 </div>
@@ -28,10 +28,16 @@
         {
             await MongodbUser.ChangeDisplayNameAsync(DisplayNameService.Username, newDisplayName);
              
-            await DisplayNameService.SetDisplayNameAsync(newDisplayName);
+            var randomDisplayName =
+    await MongodbUser.GetRandomDisplayNameAsync(
+        DisplayNameService.Username);
+
+            await DisplayNameService.SetDisplayNameAsync(
+                newDisplayName,
+                randomDisplayName ?? newDisplayName);
             
             //nav.NavigateTo("/account-settings");
-          await InvokeAsync(StateHasChanged);
+            await InvokeAsync(StateHasChanged);
         }
       
 

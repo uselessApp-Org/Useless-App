@@ -1,4 +1,6 @@
+@using UselessApp.Services
 @inject DisplayNameService DisplayNameService
+@inject MongodbUserService MongodbUser
 @inject NavigationManager nav
 @rendermode InteractiveServer
 
@@ -13,8 +15,14 @@
            <div class="user-menu-dropdown">
     <a class="dropdown-link" href="/profile">Profile</a>
     <a class="dropdown-link" href="/account-settings">Account Settings</a>
-
+@if (isGoogleUser)
+{
+    <a class="dropdown-link" href="/auth/logout">Logout</a>
+}
+else
+{
     <button class="dropdown-link" @onclick="Logout">Logout</button>
+}
 </div>
 
 
@@ -51,13 +59,22 @@
         await DisplayNameService.LogoutAsync();
         nav.NavigateTo("/");
     }
+    private bool isGoogleUser = false;
 
-    protected override async Task OnAfterRenderAsync(bool firstRender)
+protected override async Task OnAfterRenderAsync(bool firstRender)
+{
+    if (firstRender)
     {
-        if (firstRender)
-        {
-            DisplayNameService.OnChange += StateHasChanged;
-            await DisplayNameService.LoadUserAsync();
-        }
+    await DisplayNameService.LoadUserAsync();
+
+    if (!string.IsNullOrEmpty(DisplayNameService.Username))
+    {
+        var user = await MongodbUser.GetByUsernameAsync(
+            DisplayNameService.Username);
+
+        isGoogleUser = !string.IsNullOrEmpty(user?.GoogleId);
+    }
+}
+}
     }
 }
