@@ -36,13 +36,13 @@
             await MongodbUser.ChangeDisplayNameAsync(
                 Username,
                 newDisplayName);
+            var randomDisplayName = await MongodbUser.GetRandomDisplayNameAsync(newDisplayName);
             await DisplayNameService.SetUserAsync(
 Username,
 newDisplayName,
-newDisplayName);
+randomDisplayName ?? newDisplayName);
             await DisplayNameService.SetDisplayNameAsync(newDisplayName);
             await DisplayNameService.LoadUserAsync();
-
             
             nav.NavigateTo("/");
         }
