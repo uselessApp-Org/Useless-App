@@ -123,6 +123,5 @@ else
         }
     }
 
-    // CSS needs a dot for decimals no matter the server's culture
     private static string Px(double value) => value.ToString("0.##", CultureInfo.InvariantCulture) + "px";
 }
