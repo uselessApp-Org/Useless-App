@@ -1,0 +1,81 @@
+@page "/forgot-password/{username}"
+
+@using UselessApp.Services
+@using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.AspNetCore.Components
+
+@inject MongodbUserService MongodbUser
+@inject DisplayNameService DisplayNameService
+@inject NavigationManager nav
+@rendermode InteractiveServer
+
+
+
+
+<h1 class="h1">Change Password</h1>
+
+<div class="password-form">
+
+    <label for="newPassword">New Password</label>
+    <input type="password" id="newPassword" @bind="newPassword" />
+
+    <label for="confirmPassword">Confirm Password</label>
+    <input type="password" id="confirmPassword" @bind="confirmPassword" />
+</div>
+
+<button class="password-button" @onclick="ChangingPassword">
+    Change Password
+</button>
+
+<p class="error">@errorMessage</p>
+<p class="success">@Message</p>
+
+<button class="close-button" @onclick='() => nav.NavigateTo("/login")'>
+    Close
+</button>
+
+@code {
+    [Parameter]
+    public string username { get; set; } = string.Empty;
+
+
+    private string errorMessage = string.Empty;
+    private string Message = string.Empty;
+    
+    private string newPassword = string.Empty;
+    private string confirmPassword = string.Empty;
+    protected override void OnParametersSet()
+{
+    Console.WriteLine($"Username received: {username}");
+}
+    
+    private async Task ChangingPassword()
+    {
+    
+        if (string.IsNullOrWhiteSpace(newPassword))
+        {
+            errorMessage = "Password cannot be empty!";
+            Message = string.Empty;
+            return;
+        }
+  
+        if (newPassword != confirmPassword)
+        {
+            errorMessage = "Passwords do not match!";
+            Message = string.Empty;
+            return;
+        }
+
+        await MongodbUser.ChangePasswordAsync(
+            username,
+            newPassword);
+
+        Message = "Password changed successfully!";
+        errorMessage = string.Empty;
+        nav.NavigateTo("/login");
+    }
+}
+
+
+
+

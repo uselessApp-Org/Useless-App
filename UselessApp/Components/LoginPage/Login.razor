@@ -37,9 +37,11 @@
                     <button class="btn btn-primary" @onclick="LoginUser">Login</button>
                     <a href="/auth/login" class="btn btn-outline-primary">Sign in with Google</a>
                 </div>
+                <a href="/username-check" class="mt-2 d-block">Forgot Password?</a>
             </NotAuthorized>
         </AuthorizeView>
     </div>
+
 
     @if (!string.IsNullOrEmpty(loginMessage))
     {
@@ -65,7 +67,7 @@
         if (user == null)
         {
             errorMessage = "Invalid username or password";
-            return; // ← STOP EXECUTION
+            return;
         }
 
         await DisplayNameService.SetUserAsync(
@@ -78,9 +80,9 @@
 
         nav.NavigateTo("/");
     }
+
     private void LogoutUser()
     {
-        // forceLoad: true completely destroys the Blazor circuit and forces a hard browser reload
         nav.NavigateTo("/auth/logout", forceLoad: true);
     }
 }

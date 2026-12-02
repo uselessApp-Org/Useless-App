@@ -1,0 +1,48 @@
+@page "/username-check"
+
+@using UselessApp.Services
+@using Microsoft.AspNetCore.Components.Authorization
+
+@inject MongodbUserService MongodbUserService
+@inject DisplayNameService DisplayNameService
+@inject NavigationManager nav
+@rendermode InteractiveServer
+
+<div @class="username-page">
+<div class="username-check">
+    <h1 class="h1">Forgot Password</h1>
+    <p>Enter your username to reset password.</p>
+
+    <label for="username">Username</label>
+    <input id="username" class="form-control" @bind="username" placeholder="Your username"
+           autocomplete="username" />
+
+    <button class="btn btn-primary mt-3" @onclick="CheckUsername">Check Username</button>
+    <button class="btn btn-secondary mt-3" @onclick='() => nav.NavigateTo("/login")'>Back to Login</button>
+
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <p class="error-text mt-2">@errorMessage</p>
+    }
+    </div>
+    </div>
+
+    @code{
+        private string username = string.Empty;
+        private string errorMessage = string.Empty;
+
+        private async Task CheckUsername()
+        {
+            var userExists = await MongodbUserService.UserExistsAsync(username);
+
+            if (userExists)
+            {
+                errorMessage = string.Empty;   
+               nav.NavigateTo($"/forgot-password/{username}");
+            }
+            else
+            {
+                errorMessage = "Username does not exist!";
+            }
+        }
+    }

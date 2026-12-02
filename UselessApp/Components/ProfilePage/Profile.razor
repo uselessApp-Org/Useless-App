@@ -1,8 +1,82 @@
 @page "/profile"
 @using UselessApp.Services
 @using UselessApp.Models
+@using UselessApp.Components.SharedComps
 
+@inject MongodbUserService MongodbUser
 @inject DisplayNameService DisplayNameService
-<h1>Hello @DisplayNameService.RandomDisplayName</h1>
 
+<h1>@DisplayNameService.RandomDisplayName</h1>
+<section class="CenterHeader">
+    <div>
+        <h1>Personal Usage Stats</h1>
+    </div>
+    <div class="Stats-Scroller">
+        <div class="Stats-Columns">
+            <div class="Tool-Column">
+                <h2 class="PageHeader">Calculator</h2>
+                <div class="Tool-Stats">
+                    <StatBox Value=@NumEnters Label="Times Entered" />
+                    <StatBox Value=@LastExpression Label="Last Calculator Expression" />
+                </div>
+            </div>
+            <div class="Tool-Column">
+                <h2 class="PageHeader">AI Info</h2>
+                <div class="Tool-Stats">
+                    <StatBox Value=@NumAIPrompts Label="# of AI Prompts" />
+                    <StatBox Value=@AIResponse Label="Recent Prompt" />
+                </div>
+            </div>
+            <div class="Tool-Column">
+                <h2 class="PageHeader">Dictionary Info</h2>
+                <div class="Tool-Stats">
+                    <StatBox Value=@RecentWord Label="Recent Word" />
+                    <StatBox Value=@RecentDefinition Label="Recent Definition" />
+                </div>
+            </div>
+            <div class="Tool-Column">
+                <h2 class="PageHeader">Movie Recommender</h2>
+                <div class="Tool-Stats">
+                    <StatBox Value=@NumRecMovies Label="# of Recommended Movies" />
+                    <StatBox Value=@RecentMovie Label="Recent Movie Recommendation" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@code {
 
+    int NumEnters;
+    int NumRecMovies = 67;
+    int NumAIPrompts = 69;
+    string LastAnswer = string.Empty;
+    string LastExpression = string.Empty;
+    string AIResponse = "42 Is the answer to the universe";
+    string RecentWord = "Facism";
+    string RecentDefinition = "is a far-right, authoritarian, and ultranationalist political ideology and movement that centers power in a dictatorial leader and prioritizes the nation or race over the individual.";
+    string RecentMovie = "You Can See Everything";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if(!firstRender) return;
+
+        if(!DisplayNameService.IsLoggedIn)
+            await DisplayNameService.LoadUserAsync();
+        
+        await LoadProfileDataAsync();
+        StateHasChanged();
+    }
+
+    private async Task LoadProfileDataAsync()
+    {
+        if(!DisplayNameService.IsLoggedIn) return;
+
+        User? curUser = await MongodbUser.GetUserDataForProfilePage(DisplayNameService.Username);
+
+        if(curUser is null) return;
+
+        LastAnswer = curUser.LastResult;
+        LastExpression = curUser.LastExpression;
+        NumEnters = curUser.Enters;
+    }
+}

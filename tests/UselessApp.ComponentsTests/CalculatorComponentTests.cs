@@ -9,6 +9,12 @@ namespace UselessApp.ComponentsTests;
 
 public class CalculatorComponentTests : BunitContext
 {
+    public CalculatorComponentTests()
+    {
+        Services.AddSingleton<CalculatorEvaluatorService>();
+        Services.AddSingleton<UserStatsService>();
+    }
+
     #region CalcButton Tests
 
     [Fact]
@@ -198,6 +204,66 @@ public class CalculatorComponentTests : BunitContext
 
         var display = cut.Find(".Display");
         Assert.Equal("0", display.TextContent.Trim());
+    }
+
+    #endregion
+
+    #region Calculator -> UserStatsService (data later saved to Mongo)
+
+    // The numpad reshuffles after every non-zero digit, so buttons are re-queried by text on each press.
+    private static void Press(IRenderedComponent<Calculator> cut, string text) =>
+        cut.FindAll("button").First(b => b.TextContent.Trim() == text).Click();
+
+    [Fact]
+    public void CalculatorPage_Enter_RecordsExpressionAndResultInStats()
+    {
+        var cut = Render<Calculator>();
+        var stats = Services.GetRequiredService<UserStatsService>();
+
+        Press(cut, "2");
+        Press(cut, "+");
+        Press(cut, "3");
+        Press(cut, "ENTER");
+
+        Assert.Equal(1, stats.CalcEnters);
+        Assert.Equal("2+3", stats.LastExpression);
+        // The evaluator scrambles operators, so the exact answer is random; it must match what was displayed.
+        Assert.Equal(cut.Find(".Display").TextContent.Trim(), stats.LastResult);
+        Assert.True(stats.IsDirty);
+    }
+
+    [Fact]
+    public void CalculatorPage_MultipleEnters_CountsEachAndKeepsLatestExpression()
+    {
+        var cut = Render<Calculator>();
+        var stats = Services.GetRequiredService<UserStatsService>();
+
+        Press(cut, "1");
+        Press(cut, "+");
+        Press(cut, "1");
+        Press(cut, "ENTER");
+
+        Press(cut, "CLEAR");
+        Press(cut, "4");
+        Press(cut, "*");
+        Press(cut, "5");
+        Press(cut, "ENTER");
+
+        Assert.Equal(2, stats.CalcEnters);
+        Assert.Equal("4*5", stats.LastExpression);
+    }
+
+    [Fact]
+    public void CalculatorPage_ClearWithoutEnter_DoesNotMarkStatsDirty()
+    {
+        var cut = Render<Calculator>();
+        var stats = Services.GetRequiredService<UserStatsService>();
+
+        Press(cut, "7");
+        Press(cut, "CLEAR");
+
+        Assert.Equal(0, stats.CalcEnters);
+        Assert.False(stats.IsDirty);
     }
 
     #endregion
