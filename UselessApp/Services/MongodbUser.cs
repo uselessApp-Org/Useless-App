@@ -97,6 +97,12 @@ public class MongodbUserService
 }
 
     public async Task<User> AddUserAsync(User user)
+{
+    if (await UserExistsAsync(user.Username))
+        throw new Exception("Username already exists");
+
+    // Hash password if present and not empty
+    if (!string.IsNullOrEmpty(user.Password))
     {
         if (await UserExistsAsync(user.Username))
         {
@@ -117,11 +123,16 @@ public class MongodbUserService
             throw new ArgumentException("Password cannot be null or empty");
 
         user.Password = BCrypt.Net.BCrypt.HashPassword(user.Password);
-
-        await _user.InsertOneAsync(user);
-
-        return user;
     }
+    else
+    {
+        user.Password = string.Empty;
+    }
+
+    await _user.InsertOneAsync(user);
+
+    return user;
+}
 
     public async Task UpdateUserAsync(User user)
     {

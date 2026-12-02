@@ -1,11 +1,11 @@
 @page "/AddDisplayName"
 @using UselessApp.Services
-
-
+ 
+@using Microsoft.AspNetCore.Components
 @inject MongodbUserService MongodbUser
 @inject DisplayNameService DisplayNameService
 @inject NavigationManager nav
-
+ 
 @rendermode InteractiveServer
 <h1>Current Name: @DisplayNameService.DisplayName</h1>
 
@@ -20,11 +20,18 @@
 <button class="btn btn-primary" @onclick="ChangeDisplayName">Change Display Name</button>
 
 @code {
-    private string newDisplayName;
+
+    [Parameter]
+    [SupplyParameterFromQuery]
+    public string? Username { get; set; }
+
+    private string newDisplayName = string.Empty;
+   
 
     private async Task ChangeDisplayName()
     {
-        if (!string.IsNullOrWhiteSpace(newDisplayName))
+        if (!string.IsNullOrWhiteSpace(newDisplayName) &&
+            !string.IsNullOrWhiteSpace(Username))
         {
             await MongodbUser.ChangeDisplayNameAsync(DisplayNameService.Username, newDisplayName);
              
@@ -39,7 +46,5 @@
             //nav.NavigateTo("/account-settings");
             await InvokeAsync(StateHasChanged);
         }
-      
-
     }
 }

@@ -46,7 +46,15 @@ else
     {
         menuOpen = !menuOpen;
     }
+protected override void OnInitialized()
+{
+    DisplayNameService.OnChange += RefreshUI;
+}
 
+private void RefreshUI()
+{
+    InvokeAsync(StateHasChanged);
+}
     private void NavigateTo(string url)
     {
         menuOpen = false;
@@ -59,6 +67,10 @@ else
         await DisplayNameService.LogoutAsync();
         nav.NavigateTo("/");
     }
+    public void Dispose()
+{
+    DisplayNameService.OnChange -= RefreshUI;
+}
     private bool isGoogleUser = false;
 
 protected override async Task OnAfterRenderAsync(bool firstRender)
