@@ -1,9 +1,20 @@
 <div class="stat-box">
     <div class="stat-label">@Label</div>
-    <div class="stat-value">@Value</div>
+
+   
+        <div class="stat-value">@Value</div>
+    
+    @if (IsMovie==true)
+    {
+        <img src="@Image" class="stat-image" />
+    }
 </div>
 
 @code {
     [Parameter] public object? Value { get; set; }
+
     [Parameter] public string Label { get; set; } = "";
+
+    [Parameter] public string Image { get; set; } = "";
+    [Parameter] public bool IsMovie { get; set; } = false;
 }
