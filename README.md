@@ -50,6 +50,8 @@ See ReadMe in `\tests`
 
 ## How to Use Themes
 We have UI themes that you can subscribe too take the following for example
+
+These are located in `\wwwroot\app.css`
 ```
 :root[data-theme=coffee] {
   color-scheme: light;
