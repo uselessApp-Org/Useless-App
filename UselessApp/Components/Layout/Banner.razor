@@ -1,4 +1,6 @@
+@using UselessApp.Services
 @inject DisplayNameService DisplayNameService
+@inject MongodbUserService MongodbUser
 @inject NavigationManager nav
 @rendermode InteractiveServer
 
@@ -10,18 +12,19 @@
         </button>
         @if (menuOpen)
         {
-           <div class="user-menu-dropdown">
-    <a class="dropdown-link" href="/profile">Profile</a>
-    <a class="dropdown-link" href="/account-settings">Account Settings</a>
-
-    <button class="dropdown-link" @onclick="Logout">Logout</button>
-</div>
-
-
+            <div class="user-menu-dropdown">
+                <a class="dropdown-link" href="/profile">Profile</a>
+                <a class="dropdown-link" href="/account-settings">Account Settings</a>
+                @if (isGoogleUser)
+                {
+                    <a class="dropdown-link" href="/auth/logout">Logout</a>
+                }
+                else
+                {
+                    <button class="dropdown-link" @onclick="Logout">Logout</button>
+                }
+            </div>
         }
-
-
-        
     }
     else
     {
@@ -38,15 +41,15 @@
     {
         menuOpen = !menuOpen;
     }
-protected override void OnInitialized()
-{
-    DisplayNameService.OnChange += RefreshUI;
-}
+    protected override void OnInitialized()
+    {
+        DisplayNameService.OnChange += RefreshUI;
+    }
 
-private void RefreshUI()
-{
-    InvokeAsync(StateHasChanged);
-}
+    private void RefreshUI()
+    {
+        InvokeAsync(StateHasChanged);
+    }
     private void NavigateTo(string url)
     {
         menuOpen = false;
@@ -59,18 +62,25 @@ private void RefreshUI()
         await DisplayNameService.LogoutAsync();
         nav.NavigateTo("/");
     }
-public void Dispose()
-{
-    DisplayNameService.OnChange -= RefreshUI;
-}
+    public void Dispose()
+    {
+        DisplayNameService.OnChange -= RefreshUI;
+    }
+    private bool isGoogleUser = false;
+
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
         {
-           
             await DisplayNameService.LoadUserAsync();
-            Console.WriteLine($"Username: {DisplayNameService.Username}");
-        Console.WriteLine($"IsLoggedIn: {DisplayNameService.IsLoggedIn}");
+
+            if (!string.IsNullOrEmpty(DisplayNameService.Username))
+            {
+                var user = await MongodbUser.GetByUsernameAsync(
+                    DisplayNameService.Username);
+
+                isGoogleUser = !string.IsNullOrEmpty(user?.GoogleId);
+            }
         }
     }
 }

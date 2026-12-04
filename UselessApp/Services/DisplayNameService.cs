@@ -62,12 +62,16 @@ public class DisplayNameService
 
         NotifyStateChanged();
     }
-    public async Task SetDisplayNameAsync(string displayName)
+    public async Task SetDisplayNameAsync(string displayName, string randomDisplayName)
     {
         DisplayName = displayName;
+        RandomDisplayName = randomDisplayName;
 
         await _session.SetAsync("displayName", displayName);
+        await _session.SetAsync("randomDisplayName", randomDisplayName);
 
-        NotifyStateChanged();
+        OnChange?.Invoke();
+
+
     }
 }

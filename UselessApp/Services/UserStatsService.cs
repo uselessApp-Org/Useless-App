@@ -1,5 +1,3 @@
-using Microsoft.AspNetCore.Mvc.ModelBinding;
-
 namespace UselessApp.Services;
 
 public class UserStatsService

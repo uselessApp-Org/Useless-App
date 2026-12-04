@@ -39,21 +39,20 @@
             </a>
         </div>
 
-        </div>@if (!string.IsNullOrEmpty(errorMessage))
-        {
-             <div class="popup">
-    <div class="popup-content">
-        <p>@errorMessage</p>
+    </div>@if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="popup">
+            <div class="popup-content">
+                <p>@errorMessage</p>
 
-        <button class="close-button"
-                @onclick="() => errorMessage = string.Empty">
-            X
-        </button>
-    </div>
-</div>
+                <button class="close-button" @onclick="() => errorMessage = string.Empty">
+                    X
+                </button>
+            </div>
+        </div>
         
             
-        }
+    }
        
        
         

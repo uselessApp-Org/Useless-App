@@ -33,18 +33,18 @@
         if (!string.IsNullOrWhiteSpace(newDisplayName) &&
             !string.IsNullOrWhiteSpace(Username))
         {
-            await MongodbUser.ChangeDisplayNameAsync(
-                Username,
-                newDisplayName);
-            var randomDisplayName = await MongodbUser.GetRandomDisplayNameAsync(newDisplayName);
-            await DisplayNameService.SetUserAsync(
-Username,
-newDisplayName,
-randomDisplayName ?? newDisplayName);
-            await DisplayNameService.SetDisplayNameAsync(newDisplayName);
-            await DisplayNameService.LoadUserAsync();
+            await MongodbUser.ChangeDisplayNameAsync(DisplayNameService.Username, newDisplayName);
+             
+            var randomDisplayName =
+    await MongodbUser.GetRandomDisplayNameAsync(
+        DisplayNameService.Username);
+
+            await DisplayNameService.SetDisplayNameAsync(
+                newDisplayName,
+                randomDisplayName ?? newDisplayName);
             
-            nav.NavigateTo("/");
+            //nav.NavigateTo("/account-settings");
+            await InvokeAsync(StateHasChanged);
         }
     }
 }
