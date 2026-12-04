@@ -19,8 +19,11 @@
     [Parameter]
     public ForecastData? forecastDataDaily { get; set; }
 
-    private List<HourlyPeriod>? dailyPeriods { get; set; }
-    private List<HourlyPeriod>? hourlyPeriods { get; set; }
+    [Parameter]
+    public List<HourlyPeriod>? dailyPeriods { get; set; }
+    
+    [Parameter]
+    public List<HourlyPeriod>? hourlyPeriods { get; set; }
     private const int NumHoursToDisplay = 16;
     private const int NumDaysToDisplay = 14; // these periods are first/last 12 hours of each day
 

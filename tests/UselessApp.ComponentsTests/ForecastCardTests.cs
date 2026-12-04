@@ -49,5 +49,8 @@ public class ForecastCardTests : BunitContext
         
         // Assert
         Assert.Contains("NIGHT TIME", cut.Find(".forecast-label").TextContent);
+
+        // restore
+        testHourlyPeriod.name = string.Empty;
     }
 }
