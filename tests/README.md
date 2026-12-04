@@ -10,9 +10,9 @@ Stop a running development server before rebuilding if Windows reports locked fi
 
 | Project | Coverage |
 | --- | --- |
-| `UselessApp.UnitTests` | Calculator parsing and accuracy, catalog integrity, and shuffled question decks |
-| `UselessApp.ComponentsTests` | Original calculator buttons, keypads, and component interactions |
-| `UselessApp.IntegrationTests` | Mocked account creation, password checks, and versioned stylesheet/script responses |
+| `UselessApp.UnitTests` | Should be your tests for C# stuff |
+| `UselessApp.ComponentsTests` | Should test that your blazor components are working as intended |
+| `UselessApp.IntegrationTests` | These tests should be testing interactions with the database or API's |
 
 To run one project:
 

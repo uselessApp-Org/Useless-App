@@ -12,24 +12,19 @@
         </button>
         @if (menuOpen)
         {
-           <div class="user-menu-dropdown">
-    <a class="dropdown-link" href="/profile">Profile</a>
-    <a class="dropdown-link" href="/account-settings">Account Settings</a>
-@if (isGoogleUser)
-{
-    <a class="dropdown-link" href="/auth/logout">Logout</a>
-}
-else
-{
-    <button class="dropdown-link" @onclick="Logout">Logout</button>
-}
-</div>
-
-}
-        
-
-
-        
+            <div class="user-menu-dropdown">
+                <a class="dropdown-link" href="/profile">Profile</a>
+                <a class="dropdown-link" href="/account-settings">Account Settings</a>
+                @if (isGoogleUser)
+                {
+                    <a class="dropdown-link" href="/auth/logout">Logout</a>
+                }
+                else
+                {
+                    <button class="dropdown-link" @onclick="Logout">Logout</button>
+                }
+            </div>
+        }
     }
     else
     {
@@ -46,15 +41,15 @@ else
     {
         menuOpen = !menuOpen;
     }
-protected override void OnInitialized()
-{
-    DisplayNameService.OnChange += RefreshUI;
-}
+    protected override void OnInitialized()
+    {
+        DisplayNameService.OnChange += RefreshUI;
+    }
 
-private void RefreshUI()
-{
-    InvokeAsync(StateHasChanged);
-}
+    private void RefreshUI()
+    {
+        InvokeAsync(StateHasChanged);
+    }
     private void NavigateTo(string url)
     {
         menuOpen = false;
@@ -68,24 +63,23 @@ private void RefreshUI()
         nav.NavigateTo("/");
     }
     public void Dispose()
-{
-    DisplayNameService.OnChange -= RefreshUI;
-}
+    {
+        DisplayNameService.OnChange -= RefreshUI;
+    }
     private bool isGoogleUser = false;
 
-protected override async Task OnAfterRenderAsync(bool firstRender)
-{
-    if (firstRender)
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-    await DisplayNameService.LoadUserAsync();
+        if (firstRender)
+        {
+            await DisplayNameService.LoadUserAsync();
 
-    if (!string.IsNullOrEmpty(DisplayNameService.Username))
-    {
-        var user = await MongodbUser.GetByUsernameAsync(
-            DisplayNameService.Username);
+            if (!string.IsNullOrEmpty(DisplayNameService.Username))
+            {
+                var user = await MongodbUser.GetByUsernameAsync(
+                    DisplayNameService.Username);
 
-        isGoogleUser = !string.IsNullOrEmpty(user?.GoogleId);
-    }
-}
-}
+                isGoogleUser = !string.IsNullOrEmpty(user?.GoogleId);
+            }
+        }
     }
