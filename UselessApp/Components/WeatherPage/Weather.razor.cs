@@ -17,7 +17,6 @@ public partial class Weather
     public ForecastData? BadHourlyForecast;
     public ForecastData? BadDailyForecast;
 
-    // Radar always uses the real (geolocation) lat/long, never the random one
     public RainViewerMapsResponse? radarMaps;
 
     // Shown in place of the hourly/daily panels when loading their data fails
