@@ -37,8 +37,9 @@
             <div class="Tool-Column">
                 <h2 class="PageHeader">Movie Recommender</h2>
                 <div class="Tool-Stats">
+
                     <StatBox Value=@NumRecMovies Label="# of Recommended Movies" />
-                    <StatBox Value=@RecentMovie Label="Recent Movie Recommendation" />
+                    <StatBox Value=@LastMovie Image="@LastMoviePoster" IsMovie=true Label="Recent Movie"  />
                 </div>
             </div>
         </div>
@@ -54,7 +55,9 @@
     string AIResponse = "42 Is the answer to the universe";
     string RecentWord = "Facism";
     string RecentDefinition = "is a far-right, authoritarian, and ultranationalist political ideology and movement that centers power in a dictatorial leader and prioritizes the nation or race over the individual.";
-    string RecentMovie = "You Can See Everything";
+    
+    string LastMovie = "Inception";
+    string LastMoviePoster = string.Empty;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -78,5 +81,9 @@
         LastAnswer = curUser.LastResult;
         LastExpression = curUser.LastExpression;
         NumEnters = curUser.Enters;
+        LastMovie = curUser.LastMovieRecommended;
+        LastMoviePoster = curUser.LastMoviePoster;
+        NumRecMovies = curUser.NumRecommendedMovies;
     }
+    
 }

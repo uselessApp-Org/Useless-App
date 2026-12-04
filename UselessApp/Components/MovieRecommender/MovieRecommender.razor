@@ -1,8 +1,11 @@
 @page "/movie-recommender"
 @using UselessApp.Services
 @using UselessApp.model
+
 @inject TMDBService TmdbService
+@inject UserStatsService UserStats
 @rendermode InteractiveServer
+
 
 
 
@@ -46,7 +49,9 @@
 @code {
     
     private List<Genre> Genres = new();
+
     private int SelectedGenreID;
+    private int MovieEnters;
         
     private readonly Random random = new();
     private MovieRecommendation? Movie;
@@ -60,6 +65,7 @@
     }
     private async Task RecommendMovie()
     {
+       
         var otherGenres = Genres
             .Where(g => g.Id != SelectedGenreID)
             .ToList();
@@ -69,5 +75,8 @@
 
         Movie = await TmdbService
             .GetMovieRecommendation(randomGenre.Id);
+        MovieEnters++;
+
+        UserStats.RecordMovie(Movie.Title, Movie.PosterUrl);
     }
 }

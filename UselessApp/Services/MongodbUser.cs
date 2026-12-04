@@ -87,52 +87,52 @@ public class MongodbUserService
         return await _user.Find(u => u.Username == username).FirstOrDefaultAsync();
     }
 
-               public async Task<bool> IsGoogleUserAsync(string username)
-{
-    var user = await _user
-        .Find(u => u.Username == username)
-        .FirstOrDefaultAsync();
+    public async Task<bool> IsGoogleUserAsync(string username)
+    {
+        var user = await _user
+            .Find(u => u.Username == username)
+            .FirstOrDefaultAsync();
 
-    return !string.IsNullOrEmpty(user?.GoogleId);
-}
+        return !string.IsNullOrEmpty(user?.GoogleId);
+    }
 
     public async Task<User> AddUserAsync(User user)
-{
-    if (await UserExistsAsync(user.Username))
-        throw new Exception("Username already exists");
-
-    // Hash password if present and not empty
-    if (!string.IsNullOrEmpty(user.Password))
     {
         if (await UserExistsAsync(user.Username))
-        {
-            user.Username = "Default";
-            return user;
-        }
+            throw new Exception("Username already exists");
 
         // Hash password if present and not empty
         if (!string.IsNullOrEmpty(user.Password))
         {
+            if (await UserExistsAsync(user.Username))
+            {
+                user.Username = "Default";
+                return user;
+            }
 
+            // Hash password if present and not empty
+            if (!string.IsNullOrEmpty(user.Password))
+            {
+
+            }
+            else
+            {
+                user.Password = string.Empty;
+            }
+            if (string.IsNullOrEmpty(user.Password))
+                throw new ArgumentException("Password cannot be null or empty");
+
+            user.Password = BCrypt.Net.BCrypt.HashPassword(user.Password);
         }
         else
         {
             user.Password = string.Empty;
         }
-        if (string.IsNullOrEmpty(user.Password))
-            throw new ArgumentException("Password cannot be null or empty");
 
-        user.Password = BCrypt.Net.BCrypt.HashPassword(user.Password);
+        await _user.InsertOneAsync(user);
+
+        return user;
     }
-    else
-    {
-        user.Password = string.Empty;
-    }
-
-    await _user.InsertOneAsync(user);
-
-    return user;
-}
 
     public async Task UpdateUserAsync(User user)
     {
@@ -171,6 +171,12 @@ public class MongodbUserService
             updates.Add(ub.Set(u => u.LastWordSearched, stats.LastWordSearched));
         if (!string.IsNullOrEmpty(stats.LastDefinition))
             updates.Add(ub.Set(u => u.LastDefinition, stats.LastDefinition));
+        if (!string.IsNullOrEmpty(stats.LastMovie))
+            updates.Add(ub.Set(u => u.LastMovieRecommended, stats.LastMovie));
+        if (!string.IsNullOrEmpty(stats.LastMoviePoster))
+            updates.Add(ub.Set(u => u.LastMoviePoster, stats.LastMoviePoster));
+        if (stats.MovieEnters > 0)
+            updates.Add(ub.Inc(u => u.NumRecommendedMovies, stats.MovieEnters));
         // add more stats here
 
         if (updates.Count == 0)
@@ -205,7 +211,8 @@ public class MongodbUserService
             Builders<User>.Filter.Exists("LastWordSearched", false),
             Builders<User>.Filter.Exists("LastDefinition", false),
             Builders<User>.Filter.Exists("LastMovieRecommended", false),
-            Builders<User>.Filter.Exists("LastMoviePoster", false)
+            Builders<User>.Filter.Exists("LastMoviePoster", false),
+            Builders<User>.Filter.Exists("#ofRecommendedMovies", false)
 
         );
 
@@ -213,7 +220,9 @@ public class MongodbUserService
             .Set(u => u.LastWordSearched, "")
             .Set(u => u.LastDefinition, "")
             .Set(u => u.LastMovieRecommended, "")
-            .Set(u => u.LastMoviePoster, "");
+            .Set(u => u.LastMoviePoster, "")
+            .Set(u => u.NumRecommendedMovies, 0);
+
 
         var before = await _user
             .Find(u => u.Username == "test")
@@ -240,9 +249,9 @@ public class MongodbUserService
         var filter = Builders<User>.Filter.Empty;
         var result = _user.Find(filter).ToList();
 
-        foreach(User curUser in result)
+        foreach (User curUser in result)
         {
-            if(curUser.Username != "Default")
+            if (curUser.Username != "Default")
                 totalNums += curUser.Enters; // add something like this to update your data
         }
 

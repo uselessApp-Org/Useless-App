@@ -32,3 +32,8 @@
     opacity: 0.8;
     font-style: bold;
 }
+.stat-image {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+}
