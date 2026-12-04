@@ -38,7 +38,15 @@
     {
         menuOpen = !menuOpen;
     }
+protected override void OnInitialized()
+{
+    DisplayNameService.OnChange += RefreshUI;
+}
 
+private void RefreshUI()
+{
+    InvokeAsync(StateHasChanged);
+}
     private void NavigateTo(string url)
     {
         menuOpen = false;
@@ -51,13 +59,18 @@
         await DisplayNameService.LogoutAsync();
         nav.NavigateTo("/");
     }
-
+public void Dispose()
+{
+    DisplayNameService.OnChange -= RefreshUI;
+}
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
         {
-            DisplayNameService.OnChange += StateHasChanged;
+           
             await DisplayNameService.LoadUserAsync();
+            Console.WriteLine($"Username: {DisplayNameService.Username}");
+        Console.WriteLine($"IsLoggedIn: {DisplayNameService.IsLoggedIn}");
         }
     }
 }
