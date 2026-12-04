@@ -1,6 +1,8 @@
 # Useless-App
 Welcome to Useless App we hope you find **no real information** while using our application!
 
+![UselessAppLogo](/UselessApp/wwwroot/favicon.png "Useless App Logo")
+
 ## Versioning Practices
 1. Ensure your local main is up to date
 2. Create a new branch in the following format from main(usually):
