@@ -18,44 +18,44 @@
                                                                      width="120" height="120" /></span><span class="art-chip chip-one">＋</span><span
         class="art-chip chip-two">☀</span><span class="art-chip chip-three">⌕</span><span class="art-caption">A FEW
         USELESS POSSIBILITIES</span></div>
-</section>
-<section class="CenterHeader">
-    <div>
-        <h1>Global Usage Stats</h1>
-    </div>
-    <div class="Stats-Scroller">
-        <div class="Stats-Columns">
-            <div class="Tool-Column">
-                <h2 class="PageHeader">Calculator</h2>
-                <div class="Tool-Stats">
-                    <StatBox Value=@NumEnters Label="Times Entered" />
-                    <StatBox Value=@LastExpression Label="Last Calculator Expression" />
+    </section>
+    <section class="CenterHeader">
+        <div>
+            <h1>Global Usage Stats</h1>
+        </div>
+        <div class="Stats-Scroller">
+            <div class="Stats-Columns">
+                <div class="Tool-Column">
+                    <h2 class="PageHeader">Calculator</h2>
+                    <div class="Tool-Stats">
+                        <StatBox Value=@NumEnters Label="Times Entered" />
+                        <StatBox Value=@LastExpression Label="Last Calculator Expression" />
+                    </div>
                 </div>
-            </div>
-            <div class="Tool-Column">
-                <h2 class="PageHeader">AI Info</h2>
-                <div class="Tool-Stats">
-                    <StatBox Value=@NumAIPrompts Label="# of AI Prompts" />
-                    <StatBox Value=@AIResponse Label="Recent Prompt" />
+                <div class="Tool-Column">
+                    <h2 class="PageHeader">AI Info</h2>
+                    <div class="Tool-Stats">
+                        <StatBox Value=@NumAIPrompts Label="# of AI Prompts" />
+                        <StatBox Value=@AIResponse Label="Recent Prompt" />
+                    </div>
                 </div>
-            </div>
-            <div class="Tool-Column">
-                <h2 class="PageHeader">Dictionary Info</h2>
-                <div class="Tool-Stats">
-                    <StatBox Value=@RecentWord Label="Recent Word" />
-                    <StatBox Value=@RecentDefinition Label="Recent Definition" />
+                <div class="Tool-Column">
+                    <h2 class="PageHeader">Dictionary Info</h2>
+                    <div class="Tool-Stats">
+                        <StatBox Value=@RecentWord Label="Recent Word" />
+                        <StatBox Value=@RecentDefinition Label="Recent Definition" />
+                    </div>
                 </div>
-            </div>
-            <div class="Tool-Column">
-                <h2 class="PageHeader">Movie Recommender</h2>
-                <div class="Tool-Stats">
-                    <StatBox Value=@NumRecMovies Label="# of Recommended Movies" />
-                    <StatBox Value=@RecentMovie Label="Recent Movie Recommendation" />
+                <div class="Tool-Column">
+                    <h2 class="PageHeader">Movie Recommender</h2>
+                    <div class="Tool-Stats">
+                        <StatBox Value=@NumRecMovies Label="# of Recommended Movies" />
+                        <StatBox Value=@RecentMovie Label="Recent Movie Recommendation" />
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
 @code
 {
