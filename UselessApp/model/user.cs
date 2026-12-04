@@ -48,4 +48,7 @@ public class User
 
     [BsonElement("LastMoviePoster")]
     public string LastMoviePoster { get; set; } = string.Empty;
+
+    [BsonElement("#ofRecommendedMovies")]
+    public int NumRecommendedMovies { get; set; }
 }
