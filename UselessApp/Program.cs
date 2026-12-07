@@ -80,6 +80,12 @@ builder.Services.AddRazorComponents()
 
 builder.Services.AddHttpClient<GeminiService>();
 builder.Services.AddHttpClient<TMDBService>();
+builder.Services.AddMemoryCache();
+builder.Services.AddHttpClient<WikidataMeasurementService>(client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(12);
+    client.DefaultRequestHeaders.UserAgent.ParseAdd("UselessApp/1.0 (+https://github.com/uselessApp-Org/Useless-App)");
+});
 
 
 // ---------------------------
@@ -104,8 +110,12 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.UseHttpsRedirection();
-app.UseStaticFiles();
-app.MapStaticAssets();
+// Serve live theme edits directly during development; avoid mixing their
+// responses with stale build-time compressed asset endpoints.
+if (app.Environment.IsDevelopment())
+    app.UseStaticFiles();
+else
+    app.MapStaticAssets();
 app.UseAntiforgery();
 
 app.UseAuthentication();
