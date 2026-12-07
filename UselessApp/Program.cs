@@ -138,7 +138,7 @@ app.MapGet("/auth/logout", async (HttpContext context) =>
 });
 
 // Google OAuth Callback Flow using GoogleSignInService
-app.MapGet("/auth/google-callback", async (HttpContext context, GoogleSignInService googleSignInService) =>
+app.MapGet("/auth/google-callback", async (HttpContext context, GoogleSignInService googleSignInService, DisplayNameService displayNameService) =>
 {
     var result = await context.AuthenticateAsync(CookieAuthenticationDefaults.AuthenticationScheme);
     if (!result.Succeeded || result.Principal == null) 
@@ -165,7 +165,7 @@ app.MapGet("/auth/google-callback", async (HttpContext context, GoogleSignInServ
     {
         return Results.Redirect($"/AddDisplayName?username={user.Username}");
     }
-
+    //displayNameService.IsLoggedIn = true;
     return Results.Redirect("/");
 });
 
