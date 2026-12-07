@@ -1,0 +1,134 @@
+@using UselessApp.Services
+@inject WikidataMeasurementService Wikidata
+@implements IDisposable
+
+<section class="wikidata-lookup" aria-label="Measurement search">
+    @if (collapsed)
+    {
+        <button type="button" class="btn btn-secondary new-search" @onclick="NewSearch">New search</button>
+    }
+    else
+    {
+    <p class="eyebrow">MEASUREMENT LIBRARY</p>
+    <h2 id="@(IdPrefix + "-heading")">Find an object</h2>
+    <p>Search for a landmark, object, or species. Choose the right item, then add its measurement to your comparison.</p>
+    <form @onsubmit="SearchAsync" @onsubmit:preventDefault class="lookup-form">
+        <label for="@(IdPrefix + "-query")">Object name
+            <input id="@(IdPrefix + "-query")" class="form-control" @bind="query" @bind:event="oninput" maxlength="100" placeholder="Eiffel Tower, giraffe, Statue of Liberty…" />
+        </label>
+        <button class="btn btn-primary" type="submit" disabled="@busy">@(busy ? "Looking up…" : "Search Wikidata")</button>
+    </form>
+    @if (!string.IsNullOrEmpty(message)) { <p role="status">@message</p> }
+    @if (items.Count > 0 && selected is null)
+    {
+        <h3 class="lookup-section-title">Search results <span>@items.Count matches</span></h3>
+        <ul class="lookup-items" aria-label="Matching Wikidata items">
+            @foreach (var item in items)
+            {
+                <li><button type="button" class="btn btn-secondary" disabled="@busy" @onclick="() => LoadAsync(item)">
+                    <strong>@item.Label</strong><span>@item.Description</span>
+                </button></li>
+            }
+        </ul>
+    }
+    @if (selected is not null)
+    {
+        <button type="button" class="btn btn-secondary back-to-results" disabled="@busy" @onclick="BackToResults">← Search results</button>
+        <h3>@selected.Label</h3>
+        <p>@selected.Description <a href="@($"https://www.wikidata.org/wiki/{selected.Id}")" target="_blank" rel="noopener noreferrer">View Wikidata item</a></p>
+        @if (measurements.Count > 0)
+        {
+            <label class="measurement-filter">Measurement type
+                <select class="form-control" @bind="measurementFilter">
+                    <option value="all">All measurements</option><option value="length">Height &amp; length</option><option value="mass">Mass</option>
+                </select>
+            </label>
+            @if (!VisibleMeasurements.Any()) { <p role="status">No measurements of this type are available for this item. Choose another type or search for another object.</p> }
+        }
+        <div class="lookup-measurements">
+        @foreach (var measurement in VisibleMeasurements)
+        {
+            <article class="lookup-measurement">
+                <p class="measurement-type">@measurement.Property</p>
+                <h4>@measurement.DisplayValue</h4>
+                @if (measurement.Kind == "length") { <p class="length-equivalents">@measurement.LengthEquivalents</p> }
+                <p class="measurement-evidence">@measurement.Evidence</p>
+                @if (measurement.Context.Length > 0) { <p>@measurement.Context</p> }
+                <p class="lookup-sources"><a href="@measurement.SourceUrl" target="_blank" rel="noopener noreferrer">Wikidata</a>
+                    @if (measurement.ReferenceUrl is not null) { <span> · <a href="@measurement.ReferenceUrl" target="_blank" rel="noopener noreferrer">Cited source</a></span> }
+                </p>
+                <div class="lookup-actions">
+                    <button type="button" class="btn btn-secondary" @onclick="() => UseAsync(measurement, AsSource)">Use this measurement</button>
+                </div>
+            </article>
+        }
+        </div>
+    }
+    <p class="small-note">Wikidata coverage varies. A published number without uncertainty is not automatically exact.
+        Published averages are identified when supplied. Conversions use the selected central value; source ranges remain visible.
+        Lookups need internet access; imported units stay available for this page visit.</p>
+    }
+</section>
+
+@code {
+    [Parameter] public EventCallback<WikidataSelection> OnSelected { get; set; }
+    [Parameter] public string IdPrefix { get; set; } = "object";
+    [Parameter] public bool AsSource { get; set; }
+    [Parameter] public string? SourceKind { get; set; }
+    private readonly CancellationTokenSource cancellation = new();
+    private string query = "", message = "";
+    private bool busy;
+    private bool collapsed;
+    private IReadOnlyList<WikidataSearchItem> items = [];
+    private IReadOnlyList<WikidataMeasurement> measurements = [];
+    private WikidataSearchItem? selected;
+    private string measurementFilter = "all";
+    private IEnumerable<WikidataMeasurement> VisibleMeasurements => measurements.Where(m => measurementFilter == "all" || m.Kind == measurementFilter);
+
+    private async Task SearchAsync()
+    {
+        if (busy) return;
+        selected = null; measurements = []; items = [];
+        if (query.Trim().Length < 2) { message = "Enter at least two characters."; return; }
+        busy = true; message = "Searching Wikidata…";
+        try
+        {
+            items = await Wikidata.SearchAsync(query, cancellation.Token);
+            message = items.Count == 0 ? "No matching items. Try a more specific name." : "Choose the item you mean.";
+        }
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or System.Text.Json.JsonException)
+        { message = "Wikidata is unavailable right now. Please try again shortly. Your selected measurements are still available."; }
+        finally { busy = false; }
+    }
+
+    private async Task LoadAsync(WikidataSearchItem item)
+    {
+        if (busy) return;
+        busy = true; selected = item; measurements = []; measurementFilter = SourceKind ?? "all"; message = "Loading measurements…";
+        try
+        {
+            measurements = await Wikidata.GetMeasurementsAsync(item.Id, cancellation.Token);
+            message = measurements.Count == 0 ? "This item has no usable height, length, or mass in supported units. Try a more specific object." : "Choose a value and check its date, context, and cited source.";
+        }
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or System.Text.Json.JsonException)
+        { message = "The measurements could not be loaded. Please try again. Your selected measurements are still available."; }
+        finally { busy = false; }
+    }
+
+    private async Task UseAsync(WikidataMeasurement measurement, bool asSource)
+    {
+        await OnSelected.InvokeAsync(new(measurement, asSource));
+        collapsed = true;
+        message = $"Added {measurement.Label}: {measurement.Property.ToLowerInvariant()} {measurement.DisplayValue} to your comparison above.";
+    }
+    private void NewSearch()
+    {
+        collapsed = false;
+        selected = null;
+        items = [];
+        measurements = [];
+        message = "Your selected measurement stays in use until you choose a replacement.";
+    }
+    private void BackToResults() { selected = null; measurements = []; message = "Choose another matching item, or search for a different object."; }
+    public void Dispose() { cancellation.Cancel(); cancellation.Dispose(); }
+}

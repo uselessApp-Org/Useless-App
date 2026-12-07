@@ -1,6 +1,8 @@
 .CalcButton{
-    background:var(--surface);
-    color:var(--ink);border:0;
+    background:var(--calc-key-bg,var(--field));
+    color:var(--calc-key-ink,var(--ink));
+    border:1px solid var(--calc-key-border,var(--line));
+    box-shadow:0 3px 0 #00000030;
     border-radius:9px;
     cursor:pointer;
     padding:18px 8px;
@@ -11,7 +13,7 @@
 }
 
 .CalcButton:hover{
-    background:var(--hero)
+    filter:brightness(1.12);
 }
 
 .CalcButton:focus-visible{
@@ -24,25 +26,25 @@
 
 .CalcButton.ActionTop{
     grid-row:span 2;
-    background:var(--accent);
-    color:var(--accent-ink);
+    background:var(--calc-action-bg,var(--accent));
+    color:var(--calc-action-ink,var(--accent-ink));
     font-size:12px;
 }
 
 .CalcButton.ActionTop:hover{
-    background:var(--accent);
+    background:var(--calc-action-bg,var(--accent));
 }
 
 .CalcButton.ActionBottom{
     grid-row:span 2;
-    background:var(--hero);
-    color:var(--ink);
+    background:var(--calc-secondary-bg,var(--hero));
+    color:var(--calc-secondary-ink,var(--ink));
     font-size:12px;
 }
 
 .CalcButton.ActionBottom:hover{
-    background:var(--accent);
-    color:var(--accent-ink);
+    background:var(--calc-secondary-bg,var(--hero));
+    color:var(--calc-secondary-ink,var(--ink));
 }
 
 .CalcButton sup {
