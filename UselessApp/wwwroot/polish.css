@@ -868,83 +868,73 @@ summary:focus-visible {
 }
 
 /* Paired surface/text colors, including Bootstrap cards and custom accents. */
-:root {
-    --text-accent: var(--ink);
-    --text-muted: var(--ink);
-    --danger: var(--ink)
-}
+:root{--text-accent:var(--ink);--text-muted:var(--ink);--danger:var(--ink)}
+.card{--bs-card-bg:var(--surface);--bs-card-color:var(--ink);--bs-card-border-color:var(--line);background:var(--surface);color:var(--ink)}
+.card-body,.card-title,.card-text,.weather-card,.forecast-card{color:var(--ink)}
+p,.small-note,.form-hint,.updated,.forecast-label,.forecast-precip{color:var(--text-muted,var(--muted))}
+a{color:var(--text-accent,var(--green))}
+.counter-number{color:var(--text-accent,var(--green))}
+.btn-outline-primary{--bs-btn-color:var(--text-accent,var(--ink));--bs-btn-border-color:var(--text-accent,var(--ink));--bs-btn-hover-bg:var(--green);--bs-btn-hover-color:var(--button-text);--bs-btn-hover-border-color:var(--green);--bs-btn-active-bg:var(--green);--bs-btn-active-color:var(--button-text)}
+.btn-outline-danger{--bs-btn-color:var(--danger);--bs-btn-border-color:var(--danger);--bs-btn-hover-bg:var(--field);--bs-btn-hover-color:var(--danger);--bs-btn-hover-border-color:var(--danger)}
+.error-text,.validation-message{color:var(--danger)}
+#blazor-error-ui{color:#352512}
+.location-input::placeholder{color:var(--text-muted,var(--muted));opacity:1}
+.eyebrow,.app-status,.tool-number,.section-heading>span,.theme-menu-note,.accent-note,.app-footer{color:var(--text-muted,var(--muted))}
 
-.card {
-    --bs-card-bg: var(--surface);
-    --bs-card-color: var(--ink);
-    --bs-card-border-color: var(--line);
-    background: var(--surface);
-    color: var(--ink)
-}
+/* Alerts must use a matched theme pair, including nested authentication buttons. */
+.alert{--bs-alert-color:var(--ink);--bs-alert-bg:var(--field);--bs-alert-border-color:var(--line);color:var(--ink);background-color:var(--field);border-color:var(--line)}
+.alert>span,.alert>p,.alert strong{color:inherit}
+.account-status{gap:16px;flex-wrap:wrap}
+.account-status .account-signout{background:var(--surface);color:var(--ink);border:1px solid var(--ink);margin:0;flex-shrink:0;white-space:nowrap}
+.account-status .account-signout:hover,.account-status .account-signout:active{background:var(--ink);color:var(--surface);border-color:var(--ink);filter:none}
+.account-status .account-signout:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
-.card-body,
-.card-title,
-.card-text,
-.weather-card,
-.forecast-card {
-    color: var(--ink)
-}
+/* Bootstrap focus and checked states use the same readable theme pairs. */
+.btn-primary{--bs-btn-color:var(--button-text);--bs-btn-bg:var(--green);--bs-btn-hover-color:var(--button-text);--bs-btn-hover-bg:var(--green);--bs-btn-active-color:var(--button-text);--bs-btn-active-bg:var(--green);--bs-btn-disabled-color:var(--button-text);--bs-btn-disabled-bg:var(--green)}
+.btn-secondary{--bs-btn-color:var(--ink);--bs-btn-bg:var(--surface);--bs-btn-hover-color:var(--ink);--bs-btn-hover-bg:var(--field);--bs-btn-active-color:var(--ink);--bs-btn-active-bg:var(--field);--bs-btn-disabled-color:var(--ink);--bs-btn-disabled-bg:var(--surface)}
 
-p,
-.small-note,
-.form-hint,
-.updated,
-.forecast-label,
-.forecast-precip {
-    color: var(--text-muted, var(--muted))
-}
+.theme-picker .theme-label,.theme-label,.theme-category>summary span{color:var(--ink)}
 
-a {
-    color: var(--text-accent, var(--green))
-}
+/* Switch theme text and its background together, without a low-contrast fade. */
+.btn{transition-property:transform,box-shadow,border-color}
 
-.counter-number {
-    color: var(--text-accent, var(--green))
-}
+/* Icon tiles have their own ink: dark themes can still contain pastel tiles. */
+:root{--icon-tile-ink:#253047}
+:root:is([data-theme=midnight],[data-theme=lava],[data-theme=disco],[data-theme=cosmic],[data-theme=aurora],[data-theme=festive],[data-theme=halloween],[data-theme=newyear]){--icon-tile-ink:#ffffff}
+.tool-icon{color:var(--icon-tile-ink)}
+.tool-icon svg{color:inherit}
+.chip-one{color:var(--ink)}
+.chip-two,.chip-three{color:var(--icon-tile-ink)}
 
-.btn-outline-primary {
-    --bs-btn-color: var(--text-accent, var(--ink));
-    --bs-btn-border-color: var(--text-accent, var(--ink));
-    --bs-btn-hover-bg: var(--green);
-    --bs-btn-hover-color: var(--button-text);
-    --bs-btn-hover-border-color: var(--green);
-    --bs-btn-active-bg: var(--green);
-    --bs-btn-active-color: var(--button-text)
+/* Keep the shared shell within the viewport without hiding page content. */
+.app-footer{flex-wrap:wrap;gap:12px 24px}
+.content{min-width:0;overflow-wrap:anywhere}
+.content img,.content video,.content canvas{max-width:100%}
+@media(max-width:800px){
+    .page .sidebar{height:auto}
+    .page .top-row{top:64px}
+    :root[data-theme=festive] .page .content{padding-top:44px}
+    .btn{min-height:44px}
+    input.form-control,textarea.form-control,select.form-control,.form-select{font-size:16px}
 }
-
-.btn-outline-danger {
-    --bs-btn-color: var(--danger);
-    --bs-btn-border-color: var(--danger);
-    --bs-btn-hover-bg: var(--field);
-    --bs-btn-hover-color: var(--danger);
-    --bs-btn-hover-border-color: var(--danger)
+@media(max-width:350px){
+    .page .top-row .mobile-control-label{padding:8px;gap:5px;font-size:12px}
+    .page .top-row .mobile-control-label span{font-size:12px}
 }
-
-.error-text,
-.validation-message {
-    color: var(--danger)
-}
-
-#blazor-error-ui {
-    color: #352512
-}
-
-.location-input::placeholder {
-    color: var(--text-muted, var(--muted));
-    opacity: 1
-}
-
-.eyebrow,
-.app-status,
-.tool-number,
-.section-heading>span,
-.theme-menu-note,
-.accent-note,
-.app-footer {
-    color: var(--text-muted, var(--muted))
+.nav-scrollable .nav-link{min-width:0;overflow-wrap:anywhere}
+@media(max-width:350px){.nav-scrollable .nav-link{gap:8px;padding:12px 10px}.nav-scrollable .nav-link>span{flex-shrink:0}}
+/* Responsive sizing across routes, without shrinking text or clipping content. */
+.page .content{width:100%;max-width:1600px;padding:clamp(20px,3vh,44px) clamp(16px,2.5vw,48px)}
+.content>.hero{gap:clamp(16px,3vw,40px);padding-bottom:clamp(20px,4vh,42px);margin-bottom:clamp(20px,4vh,36px)}
+.content .panel,.content .tool-card,.content .app-card,.content .conversion-panel{padding:clamp(16px,2vw,28px)}
+.content .tool-grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:clamp(12px,1.5vw,18px)}
+.page .app-footer{margin-bottom:clamp(12px,2vh,28px)}
+@media(min-width:801px) and (max-height:800px){
+    .page .top-row{height:64px;min-height:64px}
+    .page .content{padding-top:28px;padding-bottom:20px}
+    .sidebar .brand{padding-top:16px;padding-bottom:16px}
+    .sidebar .nav-scrollable{padding-top:12px}
+    .sidebar .nav-link{padding-top:8px;padding-bottom:8px}
+    .sidebar .sidebar-note{margin-top:24px}
+    .content>.hero .hero-art{height:clamp(170px,28vh,240px)}
 }

@@ -1,0 +1,30 @@
+.wikidata-lookup{margin-top:20px;padding:0;border-top:1px solid var(--line);background:transparent;color:var(--ink)}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:.15em}
+h2{margin-top:4px;font-size:25px}
+p{margin:12px 0;color:var(--ink);line-height:1.6}
+.lookup-form{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:18px 0}
+label{display:grid;gap:6px;flex:1;min-width:min(240px,100%);font-weight:600}
+.lookup-items{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+.lookup-items button{width:100%;height:100%;text-align:left;white-space:normal}
+.lookup-items strong,.lookup-items span{display:block}
+.lookup-items span{font-weight:400;margin-top:5px}
+.lookup-section-title{display:flex;justify-content:space-between;gap:12px;font-size:17px;margin-top:24px}
+.lookup-section-title span{font-size:12px;font-weight:400}
+.lookup-measurements{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:20px}
+.lookup-measurement{padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--field);color:var(--ink);display:flex;flex-direction:column}
+h4{font-size:25px;font-weight:700;letter-spacing:-.03em;line-height:1.3;color:var(--ink);overflow-wrap:anywhere;margin:0 0 12px}
+.measurement-type{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin:0 0 10px}
+.measurement-evidence,.lookup-sources{font-size:12px}
+.lookup-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
+.lookup-actions .btn{flex:1}
+.lookup-actions span{font-size:12px;line-height:1.6}
+.back-to-results{margin-top:12px;margin-bottom:18px}
+a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.small-note{font-size:12px}
+.wikidata-lookup,.lookup-measurement,.lookup-form,.lookup-items li{min-width:0}
+.lookup-items button{overflow-wrap:anywhere}
+.measurement-filter{max-width:280px;margin-top:20px;font-size:13px}
+#lookup-heading{scroll-margin-top:155px}
+@media(max-width:700px){.wikidata-lookup{padding:18px}.lookup-actions .btn{flex-basis:100%}}
+.new-search{min-height:44px;width:100%;margin-top:16px}
+.length-equivalents{font-weight:650;font-size:14px}
