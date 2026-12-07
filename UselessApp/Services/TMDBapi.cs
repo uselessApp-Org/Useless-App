@@ -6,7 +6,6 @@ public class TMDBService
 {
     private readonly IConfiguration _configuration;
     private readonly HttpClient _httpClient;
-    public bool IsConfigured => !string.IsNullOrWhiteSpace(_configuration["MovieAPI:ApiKey"]);
 
     public TMDBService(
         IConfiguration configuration,
@@ -18,7 +17,6 @@ public class TMDBService
 
     public async Task<MovieRecommendation> GetMovieRecommendation(int genreId)
     {
-        if (!IsConfigured) throw new InvalidOperationException("Movie API credentials are not configured.");
         var apiKey = _configuration["MovieAPI:ApiKey"];
 
        
@@ -63,7 +61,6 @@ return new MovieRecommendation
     }
     public async Task<List<Genre>> GetGenres()
     {
-        if (!IsConfigured) throw new InvalidOperationException("Movie API credentials are not configured.");
         var apiKey = _configuration["MovieAPI:ApiKey"];
         var url = $"https://api.themoviedb.org/3/genre/movie/list?api_key={apiKey}";
         var json = await _httpClient.GetStringAsync(url);

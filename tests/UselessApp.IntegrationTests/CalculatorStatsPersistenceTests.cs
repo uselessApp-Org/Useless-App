@@ -61,20 +61,6 @@ public class CalculatorStatsPersistenceTests
             It.IsAny<CancellationToken>()), Times.Never);
 
     [Fact]
-    public async Task MovieStatsIncrementMappedCountAndSaveRecommendation()
-    {
-        var stats = new UserStatsService();
-        stats.RecordMovie("First movie", "first.jpg");
-        stats.RecordMovie("Latest movie", "latest.jpg");
-        await _service.UpdateUserStatsAsync("alice", stats);
-        var update = RenderUpdate(_capturedUpdate!);
-        Assert.Equal(2, update["$inc"]["#ofRecommendedMovies"].AsInt32);
-        Assert.Equal("Latest movie", update["$set"]["LastMovieRecommended"].AsString);
-        Assert.Equal("latest.jpg", update["$set"]["LastMoviePoster"].AsString);
-        Assert.False(update["$set"].AsBsonDocument.Contains("#ofRecommendedMovies"));
-    }
-
-    [Fact]
     public async Task UpdateUserStats_IncrementsEntersBySessionCount()
     {
         await _service.UpdateUserStatsAsync("alice", CalcStats(3, "2+3", "5"));

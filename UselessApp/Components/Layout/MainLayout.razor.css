@@ -17,16 +17,10 @@
 
 main {
     flex: 1;
-    min-width: 0;
-    min-height: 100vh;
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
+    min-width: 0
 }
 
 .top-row {
-    flex-shrink: 0;
-    position: relative;
     height: 82px;
     border-bottom: 1px solid var(--line);
     display: flex;
@@ -40,7 +34,7 @@ main {
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 2px;
-    color: var(--text-muted, var(--muted))
+    color: var(--muted)
 }
 
 .top-row a {
@@ -50,20 +44,17 @@ main {
 }
 
 .content {
-    width: 100%;
-    max-width: 1600px;
-    margin: 0 auto;
-    flex: 1 0 auto;
-    padding: clamp(20px, 3vh, 44px) clamp(16px, 2.5vw, 48px)
+    max-width: 1200px;
+    margin: auto;
+    padding: 48px
 }
 
 .app-footer {
-    flex-shrink: 0;
     margin: 16px 48px 28px;
     padding-top: 20px;
     border-top: 1px solid var(--line);
     font-size: 12px;
-    color: var(--text-muted, var(--muted));
+    color: var(--muted);
     display: flex;
     justify-content: space-between
 }
@@ -79,10 +70,6 @@ main {
 }
 
 @media(max-width:800px) {
-    main {
-        min-height: calc(100vh - 64px);
-        min-height: calc(100dvh - 64px);
-    }
     .page {
         display: block
     }
@@ -116,7 +103,7 @@ main {
     }
 }
 
-@media (min-width: 801px) {
+@media (min-width: 641px) {
     .sidebar {
         width: 250px;
         height: 100vh;

@@ -4,11 +4,11 @@ public static class ToolCatalog
 {
     public sealed record AppIdea(string Id, string Name, string Icon, string Color, string Description, string? Route, string Status);
     public static readonly AppIdea[] Apps = [
-        new("converter", "Unit Converter", "↔", "mint", "Compare objects using published heights, lengths, and masses from Wikidata.", "converter", "Wikidata"),
         new("arcade-gym", "Password Strength Gym", "🏋️", "mint", "Your password trains a tiny weightlifter. Entirely browser-side, never sent or saved.", "arcade-extra/gym", "Local · Private"),
         new("arcade-captcha", "Ridiculous CAPTCHA", "🥔", "peach", "Prove humanity by identifying deeply suspicious vegetables.", "arcade-extra/captcha", "Local · Game"),
         new("arcade-rps", "RPS Championship", "✊", "lilac", "Beat peculiar opponents in a best-of-five showdown.", "arcade-extra/rps", "Local · Game"),
         new("arcade-platformer", "One-Button Platformer", "🏃", "mint", "One button, precise jumping and a changing obstacle course.", "arcade-extra/platformer", "Local · Game"),
+        new("arcade-converter", "Bananas for Scale", "🍌", "mint", "Convert 100 school buses to giraffes, Eiffel Towers, and hundreds of other estimates.", "arcade/converter", "Arcade · Local"),
         new("arcade-calculator", "Arcade Calculator", "🎰", "lilac", "Catch a runaway equals button, try the slot machine, or fight math bosses.", "arcade/calculator", "Arcade · Local"),
         new("arcade-counter", "Click Speed & Achievements", "🏆", "yellow", "Count clicks, track CPS, and unlock ridiculous achievements.", "arcade/counter", "Arcade · Local"),
         new("arcade-todo", "Excuse Office", "📝", "peach", "Submit a task and receive a deeply official excuse.", "arcade/todo", "Arcade · Local"),

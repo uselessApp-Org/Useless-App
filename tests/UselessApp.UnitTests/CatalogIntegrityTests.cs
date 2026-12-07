@@ -13,15 +13,15 @@ public class CatalogIntegrityTests
     [Fact]
     public void ExistingMainApps_RemainRegistered()
     {
-        foreach (var id in new[] { "counter", "calculator", "dictionary", "weather", "converter" })
+        foreach (var id in new[] { "counter", "calculator", "dictionary", "weather" })
             Assert.Contains(ToolCatalog.Apps, app => app.Id == id);
     }
 
     [Fact]
-    public void Converter_IsAMainAppWithItsOwnRoute()
+    public void Converter_UnitNamesAreUnique()
     {
-        var converter = Assert.Single(ToolCatalog.Apps, app => app.Id == "converter");
-        Assert.Equal("converter", converter.Route);
-        Assert.DoesNotContain(ToolCatalog.Apps, app => app.Id == "arcade-converter");
+        Assert.NotEmpty(AbsurdConversions.Units);
+        Assert.Equal(AbsurdConversions.Units.Length,
+            AbsurdConversions.Units.Select(x => x.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count());
     }
 }

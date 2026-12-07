@@ -1,6 +1,6 @@
 using Bunit;
 using Microsoft.Extensions.DependencyInjection;
-
+using Microsoft.Extensions.Time.Testing;
 using UselessApp.Components.WeatherPage.Components;
 
 namespace UselessApp.ComponentsTests;
@@ -16,13 +16,13 @@ public class ForecastPanelTests : BunitContext
     public ForecastPanelTests()
     {
         // fixed start time so the hourly labels are predictable (3 PM, 4 PM, ...)
-        var fakeTime = new DateTimeOffset(2026, 12, 2, 15, 0, 0, TimeSpan.Zero);
-        
+        var fakeTime = new FakeTimeProvider();
+        fakeTime.SetUtcNow(new DateTimeOffset(2026, 12, 2, 15, 0, 0, TimeSpan.Zero));
 
         FillPanels(10, fakeTime);
     }
 
-    private void FillPanels(int NumPanels, DateTimeOffset fakeTime)
+    private void FillPanels(int NumPanels, FakeTimeProvider fakeTime)
     {
         for (int i = 0; i < NumPanels; ++i)
         {
@@ -30,9 +30,9 @@ public class ForecastPanelTests : BunitContext
             hourlyPeriods.Add(new HourlyPeriod
             {
                 name = string.Empty,
-                startTime = fakeTime
+                startTime = fakeTime.GetUtcNow()
             });
-            fakeTime = fakeTime.AddHours(1);
+            fakeTime.Advance(TimeSpan.FromHours(1));
 
             // daily cards have a name, so ForecastCard shows the name
             dailyPeriods.Add(new HourlyPeriod
@@ -81,8 +81,8 @@ public class ForecastPanelTests : BunitContext
     public void ForecastPanel_CapsHourlyAt16AndDailyAt14()
     {
         // Setup
-        var fakeTime = new DateTimeOffset(2026, 12, 2, 15, 0, 0, TimeSpan.Zero);
-        
+        var fakeTime = new FakeTimeProvider();
+        fakeTime.SetUtcNow(new DateTimeOffset(2026, 12, 2, 15, 0, 0, TimeSpan.Zero));
 
         hourlyPeriods.Clear();
         dailyPeriods.Clear();

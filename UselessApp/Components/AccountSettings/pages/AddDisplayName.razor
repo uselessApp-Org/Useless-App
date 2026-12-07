@@ -1,18 +1,18 @@
 @page "/AddDisplayName"
 @using UselessApp.Services
-
-
+ 
+@using Microsoft.AspNetCore.Components
 @inject MongodbUserService MongodbUser
 @inject DisplayNameService DisplayNameService
 @inject NavigationManager nav
-
+ 
 @rendermode InteractiveServer
 <h1>Current Name: @DisplayNameService.DisplayName</h1>
 
 
 <h2>Change Display Name</h2>
 
-<div class ="DisplayNameForm">
+<div class="DisplayNameForm">
     <label for="displayName">New Display Name</label>
     <input type="text" class="form-control" id="displayName" @bind="newDisplayName" />
 </div>
@@ -20,22 +20,31 @@
 <button class="btn btn-primary" @onclick="ChangeDisplayName">Change Display Name</button>
 
 @code {
+
+    [Parameter]
+    [SupplyParameterFromQuery]
+    public string? Username { get; set; }
+
     private string newDisplayName = string.Empty;
+   
 
     private async Task ChangeDisplayName()
     {
-        if (!string.IsNullOrWhiteSpace(newDisplayName) && DisplayNameService.IsLoggedIn)
+        if (!string.IsNullOrWhiteSpace(newDisplayName) &&
+            !string.IsNullOrWhiteSpace(Username))
         {
             await MongodbUser.ChangeDisplayNameAsync(DisplayNameService.Username, newDisplayName);
              
-            var randomName = await MongodbUser.GetRandomDisplayNameAsync(DisplayNameService.Username!);
-            await DisplayNameService.SetDisplayNameAsync(newDisplayName, randomName ?? newDisplayName);
-            nav.NavigateTo("/");
+            var randomDisplayName =
+    await MongodbUser.GetRandomDisplayNameAsync(
+        DisplayNameService.Username);
+
+            await DisplayNameService.SetDisplayNameAsync(
+                newDisplayName,
+                randomDisplayName ?? newDisplayName);
             
             //nav.NavigateTo("/account-settings");
-          await InvokeAsync(StateHasChanged);
+            await InvokeAsync(StateHasChanged);
         }
-      
-
     }
 }

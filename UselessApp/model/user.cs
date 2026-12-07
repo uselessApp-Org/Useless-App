@@ -4,11 +4,6 @@ namespace UselessApp.Models;
 
 public class User
 {
-    // Preserve fields written by other app versions, including legacy statistics,
-    // when an existing user is loaded and later saved with ReplaceOneAsync.
-    [BsonExtraElements]
-    public BsonDocument ExtraElements { get; set; } = new();
-
     [BsonId]
     public ObjectId Id { get; set; }
 

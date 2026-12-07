@@ -29,8 +29,7 @@
 
 .movie h2 {
     text-align: center;
-    font-size: clamp(1.6rem, 4vw, 3.3rem);
-    overflow-wrap: anywhere;
+    font-size: 5.5rem;
     margin-bottom: 10px;
 }
 
@@ -38,7 +37,6 @@
     display: block;
     margin: 0 auto;
     width: 350px;
-    max-width: 100%;
     height: auto;
 }
 

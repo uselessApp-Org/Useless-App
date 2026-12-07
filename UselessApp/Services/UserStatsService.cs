@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc.ModelBinding;
+
 
 namespace UselessApp.Services;
 
@@ -12,18 +12,10 @@ public class UserStatsService
     public float Longitude { get; set; }
     public string LastWordSearched { get; set; } = string.Empty;
     public string LastDefinition { get; set; } = string.Empty;
-    public bool IsDirty { get; set; }
     public int MovieEnters { get; set; }
     public string LastMovie { get; set; } = string.Empty;
     public string LastMoviePoster { get; set; } = string.Empty;
-
-    public void RecordMovie(string movie, string poster)
-    {
-        MovieEnters++;
-        LastMovie = movie;
-        LastMoviePoster = poster;
-        IsDirty = true;
-    }
+    public bool IsDirty { get; set; }
 
     public void RecordCalcEnter(string expression, string result)
     {
@@ -43,10 +35,10 @@ public class UserStatsService
         Longitude = 0.0f;
         LastWordSearched = string.Empty;
         LastDefinition = string.Empty;
-        IsDirty = false;
         MovieEnters = 0;
         LastMovie = string.Empty;
         LastMoviePoster = string.Empty;
+        IsDirty = false;
     }
 
     public void RecordWeatherLocation(string weatherLocation, float latitude, float longitude)
@@ -61,6 +53,14 @@ public class UserStatsService
     {
         LastWordSearched = lastwordsearched;
         LastDefinition = lastdefinition;
+        IsDirty = true;
+    }
+
+    public void RecordMovie(string movie, string poster)
+    {
+        MovieEnters++;
+        LastMovie = movie;
+        LastMoviePoster = poster;
         IsDirty = true;
     }
 }

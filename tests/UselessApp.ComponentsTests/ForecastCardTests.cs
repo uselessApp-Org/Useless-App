@@ -1,6 +1,6 @@
 using Bunit;
 using Microsoft.Extensions.DependencyInjection;
-
+using Microsoft.Extensions.Time.Testing;
 using UselessApp.Components.WeatherPage.Components;
 
 namespace UselessApp.ComponentsTests;
@@ -13,15 +13,15 @@ public class ForecastCardTests : BunitContext
     {
         testPrecip.precipValue = 676767;
 
-        var fakeTime = new DateTimeOffset(2026, 12, 2, 15, 0, 0, TimeSpan.Zero);
-        fakeTime = new DateTimeOffset(2026, 12, 2, 15, 30, 0, TimeSpan.Zero);
+        var fakeTime = new FakeTimeProvider();
+        fakeTime.SetUtcNow(new DateTimeOffset(2026, 12, 2, 15, 30, 0, TimeSpan.Zero));
 
         testHourlyPeriod.name = string.Empty;
         testHourlyPeriod.temperature = 69420;
         testHourlyPeriod.precipProb = testPrecip;
         testHourlyPeriod.windSpeed = "69 MPH";
         testHourlyPeriod.windDirection = "WEST";
-        testHourlyPeriod.startTime = fakeTime;
+        testHourlyPeriod.startTime = fakeTime.GetUtcNow();
     }
 
     [Fact]

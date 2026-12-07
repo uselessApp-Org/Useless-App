@@ -5,7 +5,26 @@
 <PageTitle>@Title | UselessApp</PageTitle>
 <header class="page-heading"><p class="eyebrow">THE DEPARTMENT OF PRODUCTIVE NONSENSE</p><h1>@Title</h1><p>@Subtitle</p><a href="/other-apps">← All apps</a></header>
 <section class="panel absurd-app @(Feature == "calculator" ? "arcade-calculator" : "")">
-@if (Feature == "calculator") {
+@if (Feature == "converter") {
+ <h2>Ridiculous Measurements</h2>
+ <div class="converter-sentence" aria-label="Convert an amount from one unit to another">
+  <label class="converter-amount"><span>Amount</span><input class="form-control" type="number" min="0" step="any" placeholder="e.g. 100" @bind="amount" /></label>
+  <div class="unit-picker"><label for="unit-from">From</label><button id="unit-from" type="button" class="form-control unit-trigger" aria-expanded="@fromOpen" @onclick="()=>ToggleUnits(true)">@(string.IsNullOrWhiteSpace(from)?"Choose a starting unit":from) <span>⌄</span></button>
+   @if(fromOpen){<div class="unit-panel"><input class="form-control" placeholder="Search all units…" @bind="fromSearch" @bind:event="oninput" autocomplete="off" autofocus /><div class="unit-results">@foreach(var u in SourceMatches.Take(75)){<button type="button" @onclick="()=>PickFrom(u.Name)">@u.Name</button>}</div></div>}
+  </div>
+  <span class="sentence-to">to</span>
+  <div class="unit-picker"><label for="unit-to">To</label><button id="unit-to" type="button" class="form-control unit-trigger" aria-expanded="@toOpen" @onclick="()=>ToggleUnits(false)">@(string.IsNullOrWhiteSpace(to)?"Choose a destination unit":to) <span>⌄</span></button>
+   @if(toOpen){<div class="unit-panel"><input class="form-control" placeholder="Search compatible units…" @bind="toSearch" @bind:event="oninput" autocomplete="off" autofocus /><div class="unit-results">@foreach(var u in TargetMatches.Take(75)){<button type="button" @onclick="()=>PickTo(u.Name)">@u.Name</button>}</div></div>}
+  </div><button type="button" class="btn btn-secondary converter-random" @onclick="RandomTarget">🎲 Random</button>
+ </div>
+ <div class="absurd-row"><span>Detected: <strong>@(kind == "mass" ? "Mass (kg reference)" : "Length (inches reference)")</strong> · @AbsurdConversions.Units.Length objects</span><label>Sort destination units <select class="form-control" @bind="unitSort"><option value="name">A–Z</option><option value="small">Smallest first</option><option value="large">Largest first</option></select></label></div>
+ <label><input type="checkbox" @bind="bureaucracy" /> Bureaucracy Mode: paperwork before mathematics</label>
+ @if(bureaucracy && !approved){<div class="absurd-paper"><h3>Application 42-B: Permission to Measure</h3><label>Your official reason<input class="form-control" @bind="reason" maxlength="100" /></label><label><input type="checkbox" @bind="agreed" /> I acknowledge that bananas are not standardized instruments.</label><button class="btn btn-secondary" disabled="@(!agreed || string.IsNullOrWhiteSpace(reason))" @onclick="()=>approved=true">Stamp approved</button></div>}
+ else {<button class="btn btn-primary" @onclick="Convert">Convert, regrettably</button>}
+ @if(!string.IsNullOrWhiteSpace(conversionError)){<p role="alert">@conversionError</p>}
+ @if(conversion is not null){<div class="absurd-result" role="status"><h2>@conversion.Value.ToString("#,##0.##", System.Globalization.CultureInfo.InvariantCulture) @to</h2><p>@amount @from is approximately @conversion.Value.ToString("#,##0.##", System.Globalization.CultureInfo.InvariantCulture) @to.</p><p>@UnitNote</p><h3>Object journey</h3><div class="absurd-journey">@foreach(var i in Enumerable.Range(0,Math.Min(20,(int)Math.Min(20,Math.Ceiling(conversion.Value))))){<span title="One representative object">@UnitEmoji</span>}</div><p class="small-note">Showing up to 20 estimated objects. Values are illustrative, not exact animal/building measurements.</p></div>}
+}
+else if (Feature == "calculator") {
  <div class="calculator-intro"><span class="eyebrow">NUMBERS. WITH CONSEQUENCES.</span><h2>Choose your chaos</h2><p>Catch the answer, chase a jackpot, or take on a math boss.</p></div><label>Game mode<select class="form-control" @bind="calcMode" @bind:after="ResetCalcMode"><option>Catch Me</option><option>Slot Machine</option><option>Math Boss Fight</option></select></label>
  @if(calcMode != "Math Boss Fight"){
   @if(calcMode=="Catch Me"){<label>Expression<input class="form-control" @bind="expression" placeholder="(24 + 6) / 2" /></label>}

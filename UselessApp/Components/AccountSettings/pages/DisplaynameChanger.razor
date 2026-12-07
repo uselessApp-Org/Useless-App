@@ -17,36 +17,34 @@
 
     <div class="DisplayNameForm">
         <label for="displayName">New Display Name</label>
-        <input type="text"
-               id="displayName"
-               @bind="newDisplayName" />
+        <input type="text" id="displayName" @bind="newDisplayName" />
     </div>
 
-    <button class="displayname-button"
-            @onclick="ChangeDisplayName">
+    <button class="displayname-button" @onclick="ChangeDisplayName">
         Change Display Name
     </button>
-    <button class="close-button"
-        @onclick='() => nav.NavigateTo("/account-settings")'>
-    Close
-</button>
+    <button class="close-button" @onclick='() => nav.NavigateTo("/account-settings")'>
+        Close
+    </button>
 
 </div>
 
 @code {
-    private string newDisplayName = string.Empty;
+    private string newDisplayName;
 
     private async Task ChangeDisplayName()
     {
         if (!string.IsNullOrWhiteSpace(newDisplayName))
         {
+            
             await MongodbUser.ChangeDisplayNameAsync(
                 DisplayNameService.Username,
                 newDisplayName);
-
+            var randomDisplayName = await MongodbUser.GetRandomDisplayNameAsync(DisplayNameService.Username);
+                
             await DisplayNameService.SetDisplayNameAsync(
                 newDisplayName,
-                await MongodbUser.GetRandomDisplayNameAsync(DisplayNameService.Username!) ?? newDisplayName);
+                randomDisplayName ?? newDisplayName);
 
             await InvokeAsync(StateHasChanged);
             nav.NavigateTo("/account-settings");

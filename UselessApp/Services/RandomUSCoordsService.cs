@@ -41,7 +41,6 @@ public class RandomCoord
 public class RandomUSCoordsService
 {
     private readonly HttpClient _httpClient;
-    private readonly bool _configured;
     private readonly string baseCountryURL = "https://api.randomcoords.com/v1/coordinates/countries/"; //{country}?limit={number}
 
     public RandomUSCoordsService(HttpClient httpClient, IConfiguration configuration)
@@ -49,9 +48,10 @@ public class RandomUSCoordsService
         _httpClient = httpClient;
 
         // Azure App Service setting name: RandomCoords__ApiToken
-        string? apiToken = configuration["RandomCoords:ApiToken"];
-        _configured = !string.IsNullOrWhiteSpace(apiToken);
-        if (_configured) _httpClient.DefaultRequestHeaders.Add("x-api-token", apiToken);
+        string apiToken = configuration["RandomCoords:ApiToken"]
+            ?? throw new InvalidOperationException("RandomCoords API token is not configured.");
+
+        _httpClient.DefaultRequestHeaders.Add("x-api-token", apiToken);
     }
 
     /// <summary>
@@ -61,7 +61,6 @@ public class RandomUSCoordsService
     /// <returns>the list of random coordinates</returns>
     public async Task<(List<RandomCoord>? Coords, string? Error)> GetRandomUSCoords(int Limit = 1)
     {
-        if (!_configured) return (null, "Random-location forecasts are unavailable because the RandomCoords token is missing.");
         string finalURL = $"{baseCountryURL}united-states?limit={Limit}";
 
         RandomCoordsResponse? CoordsResponse;

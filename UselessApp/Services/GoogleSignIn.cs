@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Authentication;
 using System.Security.Claims;
 using UselessApp.Models;
@@ -15,10 +16,14 @@ public class GoogleSignInService
 
     public async Task<(User? user, bool needsOnboarding)> ProcessGoogleUserAsync(ClaimsPrincipal principal)
     {
+        Console.WriteLine("Processing Google user...");
+        // foreach (var claim in principal.Claims)
+        // {
+        //     Console.WriteLine($"Test Message");
+        // }
         // Use the Google email or unique identifier as the lookup username key
         var identifier = principal.FindFirstValue(ClaimTypes.Email) ?? principal.FindFirstValue(ClaimTypes.NameIdentifier);
         var googleName = principal.FindFirstValue(ClaimTypes.Name);
-        var googleId = principal.FindFirstValue(ClaimTypes.NameIdentifier);
 
         if (string.IsNullOrEmpty(identifier))
             return (null, false);
@@ -33,7 +38,6 @@ public class GoogleSignInService
             {
                 Username = identifier,
                 Password = string.Empty,
-                GoogleId = googleId ?? identifier,
                 DisplayName = string.Empty // Blank signifies they need to set it
             };
             
@@ -43,11 +47,6 @@ public class GoogleSignInService
         else if (string.IsNullOrEmpty(user.DisplayName))
         {
             needsOnboarding = true;
-        }
-        if (string.IsNullOrEmpty(user.GoogleId))
-        {
-            user.GoogleId = googleId ?? identifier;
-            await _userService.UpdateUserAsync(user);
         }
 
         return (user, needsOnboarding);
