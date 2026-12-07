@@ -19,6 +19,7 @@
 
 <button class="btn btn-primary" @onclick="ChangeDisplayName">Change Display Name</button>
 
+
 @code {
 
     [Parameter]
@@ -26,25 +27,37 @@
     public string? Username { get; set; }
 
     private string newDisplayName = string.Empty;
-   
+
+    protected override async void OnParametersSet()
+    {
+        if (!string.IsNullOrWhiteSpace(Username) &&
+        string.IsNullOrWhiteSpace(DisplayNameService.Username))
+        {
+            await DisplayNameService.SetUserAsync(
+                Username,
+                "",
+                Username);
+        }
+    }
 
     private async Task ChangeDisplayName()
     {
         if (!string.IsNullOrWhiteSpace(newDisplayName) &&
             !string.IsNullOrWhiteSpace(Username))
         {
-            await MongodbUser.ChangeDisplayNameAsync(DisplayNameService.Username, newDisplayName);
-             
+            await MongodbUser.ChangeDisplayNameAsync(
+                Username,
+                newDisplayName);
             var randomDisplayName =
-    await MongodbUser.GetRandomDisplayNameAsync(
-        DisplayNameService.Username);
+                await MongodbUser.GetRandomDisplayNameAsync(
+                    DisplayNameService.Username);
 
             await DisplayNameService.SetDisplayNameAsync(
                 newDisplayName,
                 randomDisplayName ?? newDisplayName);
             
-            //nav.NavigateTo("/account-settings");
-            await InvokeAsync(StateHasChanged);
+
+            nav.NavigateTo("/");
         }
     }
 }
