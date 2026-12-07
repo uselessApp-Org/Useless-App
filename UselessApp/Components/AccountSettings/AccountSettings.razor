@@ -19,6 +19,30 @@
 
     <div class="settings-options">
         <a href="/Displayname">Change Display Name</a>
+        @if (isGoogleUser)
+        {
+            <a href="/counter">Change Password</a>
+        }
         <a href="/ChangePassword">Change Password</a>
     </div>
 </div>
+
+@code {
+        private bool isGoogleUser = false;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await DisplayNameService.LoadUserAsync();
+
+            if (!string.IsNullOrEmpty(DisplayNameService.Username))
+            {
+                var user = await MongodbUser.GetByUsernameAsync(
+                    DisplayNameService.Username);
+
+                isGoogleUser = !string.IsNullOrEmpty(user?.GoogleId);
+            }
+        }
+    }
+}
