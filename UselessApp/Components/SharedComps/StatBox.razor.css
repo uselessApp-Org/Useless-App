@@ -1,6 +1,7 @@
 .stat-box {
-    width: 200px;
-    min-height: 150px;
+    width: 100%;
+    min-width: 0;
+    min-height: clamp(110px, 18vh, 150px);
     padding: 10px;
     background-color: var(--accent);
     border-radius: 10px;
@@ -17,8 +18,8 @@
 
 .stat-value {
     font-size: 14px;
-    background-color: var(--ink);
-    color: var(--button-text);
+    background-color: var(--surface);
+    color: var(--ink);
     border: 3px solid var(--green);
     border-radius: 15px;
     border-spacing: 5px;
@@ -29,11 +30,6 @@
 
 .stat-label {
     font-size: 22px;
-    opacity: 0.8;
-    font-style: bold;
+    font-weight: 700;
 }
-.stat-image {
-    width: 200px;
-    height: 200px;
-    object-fit: cover;
-}
+.stat-image{display:block;width:100%;max-width:180px;height:auto;border-radius:8px;margin-top:8px}

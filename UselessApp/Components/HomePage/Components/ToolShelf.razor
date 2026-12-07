@@ -57,7 +57,7 @@
                     <div class="card-top"><span class="tool-icon mint" aria-hidden="true">&#9783;</span></div>
                     <span class="app-status">Explore</span>
                     <h3>Other apps</h3>
-                    <p>Browse the converter, calculator, CPS test, and more games and tools.</p>
+                    <p>Browse the arcade calculator, CPS test, and more games and tools.</p>
                     <span class="tool-action">Open apps <span aria-hidden="true">&#8599;</span></span>
                 </a>
             </div>
@@ -99,7 +99,7 @@
 </div>
 @code {
     [Parameter] public bool OtherAppsOnly { get; set; }
-    private static bool IsFeatured(ToolCatalog.AppIdea app) => app.Id is "arcade-converter" or "arcade-calculator" or
+    private static bool IsFeatured(ToolCatalog.AppIdea app) => app.Id is "arcade-calculator" or
 "arcade-counter";
     private static readonly (string Key, string Value)[] OtherAppCategories =
     [
@@ -110,7 +110,7 @@
     ];
     private static string CategoryFor(UselessApp.Services.ToolCatalog.AppIdea app) => app.Id switch
     {
-        "arcade-gym" or "arcade-converter" or "arcade-translator" or "arcade-todo" => "tools",
+        "arcade-gym" or "arcade-translator" or "arcade-todo" => "tools",
         "arcade-captcha" or "arcade-rps" or "arcade-platformer" or "arcade-calculator" or "arcade-counter" or "arcade-trivia" or
 "arcade-bubbles" or "trivia" => "games",
         "arcade-travel" or "arcade-sounds" or "arcade-rock" => "creative",
