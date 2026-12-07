@@ -5,6 +5,7 @@
 
 @inject MongodbUserService MongodbUser
 @inject DisplayNameService DisplayNameService
+@implements IDisposable
 
 <h1>@DisplayNameService.RandomDisplayName</h1>
 <section class="CenterHeader">
@@ -38,13 +39,16 @@
                 <h2 class="PageHeader">Movie Recommender</h2>
                 <div class="Tool-Stats">
                     <StatBox Value=@NumRecMovies Label="# of Recommended Movies" />
-                    <StatBox Value=@RecentMovie Label="Recent Movie Recommendation" />
+                    <StatBox Value=@RecentMovie Image="@LastMoviePoster" IsMovie="true" Label="Recent Movie Recommendation" />
                 </div>
             </div>
         </div>
     </div>
 </section>
 @code {
+    protected override void OnInitialized() => DisplayNameService.OnChange += RefreshProfile;
+    private void RefreshProfile() => _ = InvokeAsync(async () => { await LoadProfileDataAsync(); StateHasChanged(); });
+    public void Dispose() => DisplayNameService.OnChange -= RefreshProfile;
 
     int NumEnters;
     int NumRecMovies = 67;
@@ -55,6 +59,7 @@
     string RecentWord = "Facism";
     string RecentDefinition = "is a far-right, authoritarian, and ultranationalist political ideology and movement that centers power in a dictatorial leader and prioritizes the nation or race over the individual.";
     string RecentMovie = "You Can See Everything";
+    string LastMoviePoster = string.Empty;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -78,5 +83,8 @@
         LastAnswer = curUser.LastResult;
         LastExpression = curUser.LastExpression;
         NumEnters = curUser.Enters;
+        NumRecMovies = curUser.NumRecommendedMovies;
+        RecentMovie = curUser.LastMovieRecommended;
+        LastMoviePoster = curUser.LastMoviePoster;
     }
 }

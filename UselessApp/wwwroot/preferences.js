@@ -2,11 +2,9 @@
     const themes = ["seasonal-auto","lava","cosmic","disco","aurora","aquarium","candy","midnight","garden","bubblegum","blueprint","sunset","terminal","lavender","coffee","ocean","paper","slate","sand","cherry","spring","summer","autumn","winter","halloween","festive","valentine","harvest","newyear","rainy"];
     const read = (key, fallback) => { try { return localStorage.getItem(key) || fallback; } catch { return fallback; } };
     const save = (key, value) => { try { localStorage.setItem(key, value); } catch { /* Preferences still work for this visit. */ } };
-    const systemTheme = window.matchMedia?.("(prefers-color-scheme: dark)");
-    let savedTheme = read("useless.theme", "");
-    let followsSystem = !themes.includes(savedTheme);
-    const preferredTheme = () => systemTheme?.matches ? "midnight" : "garden";
-    let theme = followsSystem ? preferredTheme() : savedTheme;
+    const defaultTheme = 'seasonal-auto';
+    const savedTheme = read('useless.theme', '');
+    let theme = themes.includes(savedTheme) ? savedTheme : defaultTheme;
     let customColor = read("useless.customAccent", "");
     let customEnabled = read("useless.customAccentEnabled", /^#[0-9a-f]{6}$/i.test(customColor) ? "true" : "false") === "true";
     const validColor = value => /^#[0-9a-fA-F]{6}$/.test(value);
@@ -21,7 +19,7 @@
     const seasonalTheme = (date = new Date()) => {
         const month = date.getMonth() + 1, day = date.getDate();
         if (month === 10 && day >= 20) return "halloween";
-        if (month === 12 && day >= 15) return "festive";
+        if (month === 12) return "festive";
         if (month === 1 && day <= 7) return "newyear";
         if (month === 11 && day >= 20) return "harvest";
         if (month === 2 && day <= 14) return "valentine";
@@ -77,7 +75,7 @@
         },
         getCustomAccent: () => { const color=validColor(customColor) ? customColor : getComputedStyle(document.documentElement).getPropertyValue("--green").trim(); return /^#[0-9a-f]{3}$/i.test(color) ? "#"+color.slice(1).split("").map(c=>c+c).join("") : validColor(color) ? color : "#35a884"; },
         setCustomAccent: value => { if (validColor(value)) {customColor=value;save("useless.customAccent",value);}else{customColor="";customEnabled=false;save("useless.customAccentEnabled","false");try{localStorage.removeItem("useless.customAccent");}catch{}}apply(); },
-        setTheme: value => { followsSystem = false; theme = themes.includes(value) ? value : preferredTheme(); apply(); save("useless.theme", theme); },
+        setTheme: value => { theme = themes.includes(value) ? value : defaultTheme; apply(); save("useless.theme", theme); },
         getSavedColors: savedColors,
         saveColor: color => { if (!validColor(color)) return savedColors(); const list=[color.toLowerCase(),...savedColors().filter(c => c.toLowerCase() !== color.toLowerCase())].slice(0,20);save('useless.savedColors',JSON.stringify(list));return list; },
         deleteColor: color => {const list=savedColors().filter(c => c.toLowerCase() !== color.toLowerCase());save('useless.savedColors',JSON.stringify(list));return list;},
@@ -85,9 +83,6 @@
         getPins: () => { try { const pins = JSON.parse(read("useless.pins", "[]")); return Array.isArray(pins) ? pins.filter(x => typeof x === "string") : []; } catch { return []; } },
         setPins: pins => save("useless.pins", JSON.stringify(pins))
     };
-    systemTheme?.addEventListener("change", () => {
-        if (followsSystem) { theme = preferredTheme(); apply(); }
-    });
     // Update Auto season across date boundaries without changing a saved choice.
     setInterval(() => { if (theme === "seasonal-auto") apply(); }, 60000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden && theme === "seasonal-auto") apply(); });
@@ -201,8 +196,8 @@
     window.addEventListener("storage", event => {
         if(event.key !== null && !["useless.theme","useless.customAccent","useless.customAccentEnabled"].includes(event.key)) return;
         const saved = read("useless.theme", "");
-        followsSystem = !themes.includes(saved);
-        theme = followsSystem ? preferredTheme() : saved;
+
+        theme = themes.includes(saved) ? saved : defaultTheme;
         customColor = read("useless.customAccent", "");
         customEnabled = read("useless.customAccentEnabled", validColor(customColor) ? "true" : "false") === "true";
         apply();

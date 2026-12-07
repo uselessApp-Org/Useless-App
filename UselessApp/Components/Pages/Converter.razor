@@ -1,0 +1,67 @@
+@page "/converter"
+@page "/arcade/converter"
+@rendermode InteractiveServer
+@using UselessApp.Services
+<PageTitle>Unit Converter | UselessApp</PageTitle>
+<header class="page-heading converter-heading">
+    <p class="eyebrow">REAL MEASUREMENTS. QUESTIONABLE COMPARISONS.</p>
+    <h1>Unit Converter</h1>
+    <p>Pick two objects. See how many of the smaller object equal one larger object, whichever order you choose.</p>
+</header>
+<section class="converter-workspace" aria-label="Unit converter">
+    <div class="conversion-panel">
+        <div class="conversion-panel-heading"><h2>Compare two objects</h2><button type="button" class="btn btn-secondary reset-comparison" @onclick="Reset">Reset</button></div>
+        <div class="measurement-pair">
+            <section id="converter-source" class="selected-measurement" aria-label="First object">
+                <p class="eyebrow">FIRST OBJECT</p>
+                @if (source is not null) { @MeasurementCard(source) }
+                <WikidataUnitSearch @key="resetVersion" IdPrefix="first-object" AsSource="true" OnSelected="SelectMeasurement" SourceKind="@target?.Kind" />
+            </section>
+            <section id="converter-target" class="selected-measurement" aria-label="Second object">
+                <p class="eyebrow">SECOND OBJECT</p>
+                @if (target is not null) { @MeasurementCard(target) }
+                <WikidataUnitSearch @key="resetVersion" IdPrefix="second-object" AsSource="false" OnSelected="SelectMeasurement" SourceKind="@source?.Kind" />
+            </section>
+        </div>
+        @if (error.Length > 0) { <p role="alert">@error</p> }
+        @if (result is double value)
+        {
+            <section class="conversion-result" role="status">
+                <p class="eyebrow">SMALLER OBJECTS PER LARGER OBJECT</p>
+                <h2>@ConverterNumberFormatting.Result(value) × @smaller!.Label ≈ 1 × @larger!.Label</h2>
+                <p>Approximately @ConverterNumberFormatting.Result(value) of the selected @smaller.Label measurement equal one @larger.Label measurement.</p>
+                <p class="result-method">Based on @smaller.DisplayValue and @larger.DisplayValue. Source ranges and dates remain attached to each selection; the comparison uses the selected central values.</p>
+            </section>
+        }
+    </div>
+</section>
+@code {
+    private WikidataMeasurement? source, target, smaller, larger;
+    private double? result;
+    private int resetVersion;
+    private string error = "";
+    private void Reset() { source = target = smaller = larger = null; result = null; error = ""; resetVersion++; }
+    private void SelectMeasurement(WikidataSelection selection)
+    {
+        if (selection.AsSource) source = selection.Measurement;
+        else target = selection.Measurement;
+        result = null; error = "";
+        if (source is null || target is null) return;
+        if (source.Kind != target.Kind)
+        { error = "Choose two lengths/heights or two masses to compare."; return; }
+        smaller = source.BaseValue <= target.BaseValue ? source : target;
+        larger = source.BaseValue <= target.BaseValue ? target : source;
+        var ratio = larger.BaseValue / smaller.BaseValue;
+        if (!double.IsFinite(ratio)) { error = "These measurements are too far apart to compare."; return; }
+        result = ratio;
+    }
+    private RenderFragment MeasurementCard(WikidataMeasurement m) => @<div>
+        <p class="selection-badge" role="status"><span aria-hidden="true">✓</span> Measurement selected</p>
+        <h3>@m.Label</h3><p class="measurement-value">@m.DisplayValue</p><p>@m.Property · @m.Evidence</p>
+        @if (m.Kind == "length") { <p class="length-equivalents">@m.LengthEquivalents</p> }
+        @if (m.Context.Length > 0) { <p class="measurement-context">@m.Context</p> }
+        <div class="measurement-sources"><a href="@m.SourceUrl" target="_blank" rel="noopener noreferrer">Wikidata ↗</a>
+            @if (m.ReferenceUrl is not null) { <a href="@m.ReferenceUrl" target="_blank" rel="noopener noreferrer">Cited source ↗</a> }
+        </div>
+    </div>;
+}

@@ -1,4 +1,9 @@
 @inject DisplayNameService DisplayNameService
+@using System.Security.Claims
+@using Microsoft.AspNetCore.Components.Authorization
+@using UselessApp.Services
+@inject MongodbUserService MongodbUser
+@implements IDisposable
 @inject NavigationManager nav
 @rendermode InteractiveServer
 
@@ -33,6 +38,11 @@
 
 @code {
     private bool menuOpen = false;
+    [CascadingParameter] private Task<AuthenticationState>? AuthenticationStateTask { get; set; }
+
+    protected override void OnInitialized() => DisplayNameService.OnChange += RefreshUI;
+    private void RefreshUI() => _ = InvokeAsync(StateHasChanged);
+    public void Dispose() => DisplayNameService.OnChange -= RefreshUI;
 
     private void ToggleMenu()
     {
@@ -48,16 +58,34 @@
     private async Task Logout()
     {
         menuOpen = false;
+        var google = DisplayNameService.IsGoogleUser;
         await DisplayNameService.LogoutAsync();
-        nav.NavigateTo("/");
+        nav.NavigateTo(google ? "/auth/logout" : "/", forceLoad: google);
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
         {
-            DisplayNameService.OnChange += StateHasChanged;
             await DisplayNameService.LoadUserAsync();
+            if (AuthenticationStateTask is not null)
+            {
+                var principal = (await AuthenticationStateTask).User;
+                var username = principal.FindFirstValue(ClaimTypes.NameIdentifier);
+                if (principal.Identity?.IsAuthenticated == true && !string.IsNullOrEmpty(username))
+                {
+                    var user = await MongodbUser.GetByUsernameAsync(username);
+                    if (user is not null)
+                    {
+                        var randomName = DisplayNameService.Username == username ? DisplayNameService.RandomDisplayName : null;
+                        randomName ??= await MongodbUser.GetRandomDisplayNameAsync(username);
+                        await DisplayNameService.SetUserAsync(user.Username, user.DisplayName, randomName ?? user.DisplayName, true);
+                    }
+                }
+                else if (DisplayNameService.IsGoogleUser)
+                    await DisplayNameService.LogoutAsync();
+            }
+            StateHasChanged();
         }
     }
 }

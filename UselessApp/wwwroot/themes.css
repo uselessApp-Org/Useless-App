@@ -936,16 +936,39 @@
 :root[data-theme=candy] .hero-art{background:radial-gradient(ellipse at 15% 20%,#f3b9d099,transparent 65%),radial-gradient(ellipse at 85% 25%,#bce2d699,transparent 65%),radial-gradient(ellipse at 55% 90%,#ddc8ef99,transparent 70%),#fff7e4aa;backdrop-filter:blur(20px);border:1px solid #d8b6c599;box-shadow:inset 0 0 45px #fff8,0 8px 28px #c88dac18}
 :root[data-theme=candy] .tool-card{border-radius:24px;box-shadow:0 5px 0 #dfb8c566}
 
-:root[data-theme=festive]{--paper:#061e15;--surface:#0c3424;--field:#154632;--sidebar:#042217;--ink:#fff7e6;--line:#63816b;--green:#b6243e;--button-text:#fff;--accent:#ffd783;--accent-ink:#33200a;--hero:#123c2b;--emphasis:#ffd783;--season-color:#fff8eb;--season-glow:#be2543;--mint:#24513b;--peach:#5c2834;--lilac:#4c3045;--yellow:#514623}
-.theme-option[data-theme-option="festive"]{--option-bg:#0c3424;--option-ink:#fff7e6;--option-accent:#d53751}
-:root[data-theme=festive] .theme-effects{background:radial-gradient(ellipse at 95% 10%,#b6243e44,transparent 50%)}
-:root[data-theme=festive] .theme-effects::before{content:"";position:absolute;top:84px;left:0;right:0;height:42px;background:radial-gradient(circle at 12px 12px,#ff6578 0 5px,#ff657822 8px,transparent 15px) 0 0/92px 36px repeat-x,radial-gradient(circle at 58px 18px,#ffe299 0 5px,#ffe29922 8px,transparent 15px) 0 0/92px 40px repeat-x;border-top:2px solid #446b4e}
-:root[data-theme=festive] .top-row{border-bottom:4px solid #b6243e;border-image:repeating-linear-gradient(135deg,#b6243e 0 10px,#fff7e6 10px 20px,#0c3424 20px 30px) 1}
-:root[data-theme=festive] .hero-art{background:radial-gradient(ellipse at 90% 10%,#a6223c66,transparent 60%),#123c2b;border:2px solid #cda85c;box-shadow:0 0 28px #e9ba5b18}
-:root[data-theme=festive] .tool-card{border-top:3px solid #c5344d}
-:root[data-theme=festive] .tool-card:nth-child(even){border-top-color:#d8b867}
-:root[data-theme=festive] .season-particle{opacity:.5}
-:root[data-theme=festive] .season-particle:nth-child(3n)::before{content:"\2726";color:#ffd783}
+:root[data-theme=festive]{--paper:#071f18;--surface:#103f2b;--field:#3e1724;--sidebar:#06271b;--ink:#fffaf2;--line:#789c91;--green:#bd2342;--button-text:#fff;--accent:#216638;--accent-ink:#ffffff;--hero:#153b32;--emphasis:#ffbec9;--season-color:#ffffff;--season-glow:#d02c4c;--mint:#24513b;--peach:#5c2434;--lilac:#244833;--yellow:#514623}
+.theme-option[data-theme-option="festive"]{--option-bg:#103f2b;--option-ink:#fffaf2;--option-accent:#e3415f;background-image:linear-gradient(100deg,transparent 65%,#bd234233)}
+:root[data-theme=festive] .theme-effects{background:radial-gradient(ellipse at 95% 10%,#c8274940,transparent 48%),radial-gradient(ellipse at 5% 90%,#ffffff10,transparent 48%)}
+:root[data-theme=festive] .theme-effects::before{content:"";position:absolute;inset:-300px 0;background-image:radial-gradient(circle at 35px 45px,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 110px 130px,#fff 0 2px,transparent 2.5px),radial-gradient(circle at 200px 70px,#fff 0 2.5px,transparent 3px);background-size:120px 120px,200px 200px,300px 300px;opacity:.42;animation:christmas-snow 18s linear infinite}
+@keyframes christmas-snow{to{background-position:120px 120px,200px 200px,-300px 300px}}
+:root[data-theme=festive] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.85;background-image:radial-gradient(circle at 35px 45px,#fff 0 3px,#ffffff55 3.5px,transparent 5px),radial-gradient(circle at 110px 100px,#fff 0 2px,transparent 3px),radial-gradient(circle at 80px 150px,#fff 0 1px,transparent 2px);background-size:190px 230px,270px 310px,130px 170px;mask-image:linear-gradient(90deg,#000,#0008 18%,#0004 35%,#0004 65%,#0008 82%,#000);animation:christmas-edge-snow 16s linear infinite}
+@keyframes christmas-edge-snow{to{background-position:190px 230px,-270px 310px,130px 340px}}
+@media(prefers-reduced-motion:reduce){:root[data-theme=festive] body::after{display:none}}
+/* The strand follows the real header height, including wrapped mobile headers. */
+:root[data-theme=festive] .top-row{border-bottom:4px solid #bd2342;border-image:repeating-linear-gradient(135deg,#bd2342 0 10px,#fffaf2 10px 20px,#165735 20px 30px) 1}
+:root[data-theme=festive] .top-row::after{content:"";position:absolute;top:100%;left:0;right:0;height:34px;pointer-events:none;z-index:2;border-top:2px solid #6b9278;background:radial-gradient(circle at 14px 13px,#ff5f78 0 4px,#ff5f7855 7px,transparent 13px) 0 0/144px 32px repeat-x,radial-gradient(circle at 50px 19px,#71ef9b 0 4px,#71ef9b44 7px,transparent 13px) 0 0/144px 32px repeat-x,radial-gradient(circle at 86px 13px,#fffaf2 0 4px,#fffaf255 8px,transparent 14px) 0 0/144px 32px repeat-x,radial-gradient(circle at 122px 19px,#ffe19b 0 4px,#ffe19b44 7px,transparent 13px) 0 0/144px 32px repeat-x;animation:festive-lights 6s ease-in-out infinite alternate}
+:root[data-theme=festive] .theme-effects::after{content:"";position:absolute;inset:auto 0 0;height:110px;background:radial-gradient(ellipse at 15% 140%,#fffaf266 0 45%,transparent 46%),radial-gradient(ellipse at 85% 150%,#ffffff44 0 48%,transparent 49%);opacity:.7}
+:root[data-theme=festive] .hero-art{background:radial-gradient(ellipse at 100% 0%,#bf254966,transparent 60%),radial-gradient(ellipse at 0% 100%,#73d3ab22,transparent 65%),#153b32;border:2px solid #dedfd2;box-shadow:inset 0 3px 0 #fffaf2aa,0 0 30px #ffffff12}
+:root[data-theme=festive] :is(.panel,.conversion-panel,.wikidata-lookup,.weather-card){box-shadow:inset 0 2px 0 #fffaf244,0 8px 24px #00000012}
+:root[data-theme=festive] .tool-card{border-top:3px solid #e74462;box-shadow:inset 0 1px 0 #ffe6eb66}
+:root[data-theme=festive] .tool-card:nth-child(even){border-top-color:#40925c;box-shadow:inset 0 1px 0 #fffaf266}
+:root[data-theme=festive] .sidebar{background:radial-gradient(ellipse at 0 0,#a7193544,transparent 55%),linear-gradient(165deg,#124a2b,#06271b 65%);border-right:1px solid #d8b66d66}
+:root[data-theme=festive] .top-row{background:linear-gradient(110deg,#65182a,#123f29 55%,#16452c)}
+:root[data-theme=festive] .top-row::after{border-top:5px solid #20532c;box-shadow:0 -3px 0 #d7bd7566,inset 0 4px 5px #051b12;background-color:#12371b55}
+:root[data-theme=festive] :is(.conversion-panel,.weather-card,.panel){border-top:3px solid #c7354e;box-shadow:inset 0 2px 0 #fffaf255,0 8px 24px #00000020}
+:root[data-theme=festive] .selected-measurement{background:linear-gradient(145deg,#651e30,#3e1724 65%);border-color:#c5ad7b88}
+:root[data-theme=festive] .selected-measurement:nth-child(even){background:linear-gradient(145deg,#1c5532,#103f2b 65%)}
+:root[data-theme=festive] .eyebrow{color:#ffe1a0}
+:root[data-theme=festive] .hero-art{background:radial-gradient(ellipse at 95% 5%,#c72a4c99,transparent 60%),radial-gradient(ellipse at 0% 100%,#33734866,transparent 65%),#123b25;border-color:#d8bd7d}
+/* Cream keys and distinct red/gold actions stand apart from evergreen panels. */
+:root[data-theme=festive] .CalcContainer{--calc-key-bg:#fff3d8;--calc-key-ink:#292018;--calc-key-border:#d0b575;--calc-action-bg:#a51f36;--calc-action-ink:#ffffff;--calc-secondary-bg:#f1ce78;--calc-secondary-ink:#342407;--calc-display-bg:#fffaf0;--calc-display-ink:#172b20}
+:root[data-theme=festive] .ScientificWrapper{--calc-key-bg:#6e1b30;--calc-key-ink:#fffaf0;--calc-key-border:#d89a9f}
+:root[data-theme=festive] .OperatorWrapper{--calc-key-bg:#efd69c;--calc-key-ink:#342407;--calc-key-border:#bd9a53}
+:root[data-theme=festive] .season-particle{opacity:.7;font-size:25px;text-shadow:0 0 7px #ffffff44}
+:root[data-theme=festive] .season-particle:nth-child(3n)::before{content:"\2744";color:#ffffff}
+:root[data-theme=festive] .season-particle::after{content:"\2744";position:absolute;left:4vw;top:22vh;font-size:14px;opacity:.6;color:#ffffff}
+@keyframes festive-lights{from{opacity:.8;filter:brightness(1)}to{opacity:1;filter:brightness(1.15)}}
+@media(prefers-reduced-motion:reduce){:root[data-theme=festive] .top-row::after{animation:none}}
 
 /* Give quieter palettes their own material, rather than just a color swap. */
 :root[data-theme=blueprint] body{background-image:linear-gradient(#235c930a 1px,transparent 1px),linear-gradient(90deg,#235c930a 1px,transparent 1px);background-size:24px 24px}

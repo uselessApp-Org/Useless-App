@@ -86,27 +86,28 @@ public class MongodbUserService
     {
         return await _user.Find(u => u.Username == username).FirstOrDefaultAsync();
     }
+    public async Task<bool> IsGoogleUserAsync(string username)
+    {
+        var user = await GetByUsernameAsync(username);
+        return !string.IsNullOrEmpty(user?.GoogleId);
+    }
+
     public async Task<User> AddUserAsync(User user)
     {
         if (await UserExistsAsync(user.Username))
-        {
-            user.Username = "Default";
-            return user;
-        }
+            throw new InvalidOperationException("Username already exists.");
 
         // Hash password if present and not empty
         if (!string.IsNullOrEmpty(user.Password))
         {
-
+            user.Password = BCrypt.Net.BCrypt.HashPassword(user.Password);
         }
         else
         {
             user.Password = string.Empty;
         }
-        if (string.IsNullOrEmpty(user.Password))
+        if (string.IsNullOrEmpty(user.Password) && string.IsNullOrEmpty(user.GoogleId))
             throw new ArgumentException("Password cannot be null or empty");
-
-        user.Password = BCrypt.Net.BCrypt.HashPassword(user.Password);
 
         await _user.InsertOneAsync(user);
 
@@ -150,6 +151,12 @@ public class MongodbUserService
             updates.Add(ub.Set(u => u.LastWordSearched, stats.LastWordSearched));
         if (!string.IsNullOrEmpty(stats.LastDefinition))
             updates.Add(ub.Set(u => u.LastDefinition, stats.LastDefinition));
+        if (stats.MovieEnters > 0)
+        {
+            updates.Add(ub.Inc(u => u.NumRecommendedMovies, stats.MovieEnters));
+            updates.Add(ub.Set(u => u.LastMovieRecommended, stats.LastMovie));
+            updates.Add(ub.Set(u => u.LastMoviePoster, stats.LastMoviePoster));
+        }
         // add more stats here
 
         if (updates.Count == 0)

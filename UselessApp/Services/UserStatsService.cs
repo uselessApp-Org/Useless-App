@@ -13,6 +13,17 @@ public class UserStatsService
     public string LastWordSearched { get; set; } = string.Empty;
     public string LastDefinition { get; set; } = string.Empty;
     public bool IsDirty { get; set; }
+    public int MovieEnters { get; set; }
+    public string LastMovie { get; set; } = string.Empty;
+    public string LastMoviePoster { get; set; } = string.Empty;
+
+    public void RecordMovie(string movie, string poster)
+    {
+        MovieEnters++;
+        LastMovie = movie;
+        LastMoviePoster = poster;
+        IsDirty = true;
+    }
 
     public void RecordCalcEnter(string expression, string result)
     {
@@ -33,6 +44,9 @@ public class UserStatsService
         LastWordSearched = string.Empty;
         LastDefinition = string.Empty;
         IsDirty = false;
+        MovieEnters = 0;
+        LastMovie = string.Empty;
+        LastMoviePoster = string.Empty;
     }
 
     public void RecordWeatherLocation(string weatherLocation, float latitude, float longitude)

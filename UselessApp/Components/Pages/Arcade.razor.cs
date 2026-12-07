@@ -7,21 +7,9 @@ namespace UselessApp.Components.Pages;
 
 public partial class Arcade
 {
- [Parameter] public string Feature {get;set;}="converter";
- private string Title=>Feature switch {"converter"=>"Bananas for Scale","calculator"=>"Arcade Calculator","counter"=>"Achievements for Nothing","todo"=>"Excuse Department","translator"=>"Language Mangler","travel"=>"Trip Fortune","trivia"=>"Trick Trivia","soundboard"=>"Noise Department","rock"=>"Pet Rock Sanctuary","bubbles"=>"Infinite Bubble Wrap",_=>"Missing experiment"};
+ [Parameter] public string Feature {get;set;}="calculator";
+ private string Title=>Feature switch {"calculator"=>"Arcade Calculator","counter"=>"Achievements for Nothing","todo"=>"Excuse Department","translator"=>"Language Mangler","travel"=>"Trip Fortune","trivia"=>"Trick Trivia","soundboard"=>"Noise Department","rock"=>"Pet Rock Sanctuary","bubbles"=>"Infinite Bubble Wrap",_=>"Missing experiment"};
  private string Subtitle=>"An impressively elaborate solution to a problem you did not have.";
- private string kind="length",from="",to="",reason="",unitSort="name",conversionError="",fromSearch="",toSearch="";private double? amount;private bool fromOpen,toOpen;private bool bureaucracy,approved,agreed;private double? conversion;
- private IEnumerable<AbsurdUnit> AvailableUnits {get {var units=AbsurdConversions.Units.Where(x=>x.Kind==kind);return unitSort switch {"small"=>units.OrderBy(x=>x.BaseValue),"large"=>units.OrderByDescending(x=>x.BaseValue),_=>units.OrderBy(x=>x.Name)};}}
- private IEnumerable<AbsurdUnit> SourceMatches=>AbsurdConversions.Units.Where(x=>x.Name.Contains(fromSearch,StringComparison.OrdinalIgnoreCase)).OrderBy(x=>x.Name);
- private IEnumerable<AbsurdUnit> TargetMatches=>AvailableUnits.Where(x=>x.Name.Contains(toSearch,StringComparison.OrdinalIgnoreCase));
- private void ToggleUnits(bool source){if(source){fromOpen=!fromOpen;toOpen=false;fromSearch="";}else{toOpen=!toOpen;fromOpen=false;toSearch="";}}
- private void PickFrom(string value){from=value;fromOpen=false;toOpen=false;SourceChanged();}
- private void PickTo(string value){to=value;toOpen=false;conversion=null;}
- private void SourceChanged(){var u=AbsurdConversions.Units.FirstOrDefault(x=>x.Name.Equals(from,StringComparison.OrdinalIgnoreCase));if(u is null){conversion=null;conversionError="Choose a unit from the suggestions.";return;}kind=u.Kind;conversionError="";if(!AvailableUnits.Any(x=>x.Name.Equals(to,StringComparison.OrdinalIgnoreCase)))to="";conversion=null;approved=false;}
- private void RandomTarget(){if(string.IsNullOrEmpty(from)){conversionError="Choose a starting unit first.";return;}SourceChanged();var choices=AvailableUnits.Where(x=>!x.Name.Equals(from,StringComparison.OrdinalIgnoreCase)).ToArray();if(choices.Length>0)to=choices[Random.Shared.Next(choices.Length)].Name;conversion=null;}
- private string UnitNote=>AbsurdConversions.Units.FirstOrDefault(x=>x.Name.Equals(to,StringComparison.OrdinalIgnoreCase))?.Note ?? "Select a known unit.";
- private string UnitEmoji=>to.ToLowerInvariant() switch {var x when x.Contains("banana")=>"🍌",var x when x.Contains("eagle")=>"🦅",var x when x.Contains("giraffe")=>"🦒",var x when x.Contains("lion")=>"🦁",var x when x.Contains("whale")=>"🐋",var x when x.Contains("bus")=>"🚌",_=>"📏"};
- private void Convert(){try{var source=AbsurdConversions.Units.First(x=>x.Name.Equals(from,StringComparison.OrdinalIgnoreCase));var target=AbsurdConversions.Units.First(x=>x.Name.Equals(to,StringComparison.OrdinalIgnoreCase));if(amount is null || amount < 0){conversionError="Enter a nonnegative amount.";conversion=null;return;}conversion=AbsurdConversions.Convert(amount.Value,source.Name,target.Name);conversionError="";approved=false;}catch(Exception ex) when(ex is ArgumentException or InvalidOperationException){conversion=null;conversionError="Select compatible known units and a nonnegative amount.";}}
  private string calcMode="Catch Me",expression="12+3",calcResult="",slotDisplay="🎰 🎰 🎰",dodgeDifficulty="Medium";private int dodgeX,dodgeY,slotSpins,slotWins;private bool slotWinner,leverPulled;
  private void ResetCalcMode(){calcResult="";slotDisplay="🎰 🎰 🎰";slotSpins=0;slotWins=0;slotWinner=false;dodgeX=0;dodgeY=0;RestartBattle();}
  private void ResetDodge(){dodgeX=0;dodgeY=0;}

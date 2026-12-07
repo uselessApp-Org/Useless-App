@@ -2,29 +2,35 @@
 @using UselessApp.Services
 @using UselessApp.model
 @inject TMDBService TmdbService
+@inject UserStatsService UserStats
 @rendermode InteractiveServer
 
 
 
 <h1>Movie Recommender</h1>
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <p role="alert">@errorMessage</p>
+    <button class="btn btn-secondary" disabled="@busy" @onclick="LoadGenres">Retry loading genres</button>
+}
 
 <p>Select a genre:</p>
 
-<select @bind="SelectedGenreID">
+<select aria-label="Movie genre" disabled="@(busy || Genres.Count == 0)" @bind="SelectedGenreID">
     @foreach (var genre in Genres)
     {
         <option value="@genre.Id">@genre.Name</option>
     }
 </select>
 
-<button @onclick="RecommendMovie">
+<button class="btn btn-primary" disabled="@(busy || Genres.Count == 0)" @onclick="RecommendMovie">
     Recommend Movie
 </button>
 <div class="movie">
     @if (Movie != null)
     {
         <h2>@Movie.Title</h2>
-        <img src="@Movie.PosterUrl" alt="@Movie.Title" />
+        @if (!string.IsNullOrEmpty(Movie.PosterUrl)) { <img src="@Movie.PosterUrl" alt="@Movie.Title" /> }
         
   
         <p>@Movie.Overview</p>
@@ -50,24 +56,53 @@
         
     private readonly Random random = new();
     private MovieRecommendation? Movie;
+    private bool busy;
+    private string? errorMessage;
     protected override async Task OnInitializedAsync()
     {
-        Genres = await TmdbService.GetGenres();
-        if (Genres.Any())
+        await LoadGenres();
+    }
+    private async Task LoadGenres()
+    {
+        if (busy) return;
+        busy = true;
+        errorMessage = null;
+        try
         {
-            SelectedGenreID = Genres.First().Id;
+            Genres = await TmdbService.GetGenres();
+            if (Genres.Any()) SelectedGenreID = Genres.First().Id;
+            else errorMessage = "No movie genres are available right now. Please try again later.";
         }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException or InvalidOperationException)
+        { Genres = []; errorMessage = MovieError(ex); }
+        finally { busy = false; }
     }
     private async Task RecommendMovie()
     {
+        if (busy || Genres.Count == 0) return;
+        busy = true;
+        errorMessage = null;
+        Movie = null;
+        try
+        {
         var otherGenres = Genres
             .Where(g => g.Id != SelectedGenreID)
             .ToList();
 
-        var randomGenre =
-            otherGenres[random.Next(otherGenres.Count)];
+        var randomGenre = otherGenres.Count > 0 ? otherGenres[random.Next(otherGenres.Count)] : Genres[0];
 
         Movie = await TmdbService
             .GetMovieRecommendation(randomGenre.Id);
+        if (Movie.Title != "No movies found.")
+            UserStats.RecordMovie(Movie.Title, Movie.PosterUrl);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException or InvalidOperationException)
+        { errorMessage = MovieError(ex); }
+        finally { busy = false; }
     }
+    private string MovieError(Exception error) => !TmdbService.IsConfigured
+        ? "Movie recommendations are unavailable because the movie service is not configured."
+        : error is HttpRequestException { StatusCode: System.Net.HttpStatusCode.Unauthorized or System.Net.HttpStatusCode.Forbidden }
+            ? "The movie service rejected its credentials. The site administrator needs to update them."
+            : "The movie service is unavailable right now. Please try again later.";
 }

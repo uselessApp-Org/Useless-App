@@ -34,7 +34,7 @@
 </div>
 
 @code {
-    private string newDisplayName;
+    private string newDisplayName = string.Empty;
 
     private async Task ChangeDisplayName()
     {
@@ -45,9 +45,11 @@
                 newDisplayName);
 
             await DisplayNameService.SetDisplayNameAsync(
-                newDisplayName);
+                newDisplayName,
+                await MongodbUser.GetRandomDisplayNameAsync(DisplayNameService.Username!) ?? newDisplayName);
 
             await InvokeAsync(StateHasChanged);
+            nav.NavigateTo("/account-settings");
         }
     }
 }

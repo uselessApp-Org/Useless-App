@@ -35,7 +35,7 @@
             <div class="card-top"><span class="tool-icon mint" aria-hidden="true">&#9783;</span></div>
             <span class="app-status">Explore</span>
             <h3>Other apps</h3>
-            <p>Browse the converter, calculator, CPS test, and more games and tools.</p>
+            <p>Browse the arcade calculator, CPS test, and more games and tools.</p>
             <span class="tool-action">Open apps <span aria-hidden="true">&#8599;</span></span>
         </a>
     </div>
@@ -45,7 +45,7 @@
 @if (OtherAppsOnly)
 {
     <section class="featured-apps" aria-labelledby="featured-apps-heading">
-        <div class="section-heading"><h2 id="featured-apps-heading">Featured apps</h2><span>Three excellent ways to waste a minute.</span></div>
+        <div class="section-heading"><h2 id="featured-apps-heading">Featured apps</h2><span>Excellent ways to waste a minute.</span></div>
         <div class="tool-grid featured-app-grid">
             @foreach (var app in VisibleApps.Where(IsFeatured)) { @AppCard(app) }
         </div>
@@ -69,7 +69,7 @@
 </div>
 @code {
     [Parameter] public bool OtherAppsOnly { get; set; }
-    private static bool IsFeatured(ToolCatalog.AppIdea app) => app.Id is "arcade-converter" or "arcade-calculator" or "arcade-counter";
+    private static bool IsFeatured(ToolCatalog.AppIdea app) => app.Id is "arcade-calculator" or "arcade-counter";
     private static readonly (string Key, string Value)[] OtherAppCategories =
     [
         ("games", "Games & Challenges"),
@@ -79,7 +79,7 @@
     ];
     private static string CategoryFor(UselessApp.Services.ToolCatalog.AppIdea app) => app.Id switch
     {
-        "arcade-gym" or "arcade-converter" or "arcade-translator" or "arcade-todo" => "tools",
+        "arcade-gym" or "arcade-translator" or "arcade-todo" => "tools",
         "arcade-captcha" or "arcade-rps" or "arcade-platformer" or "arcade-calculator" or "arcade-counter" or "arcade-trivia" or "arcade-bubbles" or "trivia" => "games",
         "arcade-travel" or "arcade-sounds" or "arcade-rock" => "creative",
         _ => "other"
@@ -107,7 +107,7 @@
     private RenderFragment AppCard(ToolCatalog.AppIdea app) => @<article class="tool-card app-card" @key="app.Id">
         <div class="card-top"><span class="tool-icon @app.Color" aria-hidden="true">@if (app.Id is "calculator" or "arcade-calculator") { <CalculatorIcon /> } else { @app.Icon }</span><button type="button" class="pin-button" aria-label="@(pins.Contains(app.Id) ? $"Unpin {app.Name}" : $"Pin {app.Name}")" aria-pressed="@(pins.Contains(app.Id) ? "true" : "false")" @onclick="() => TogglePin(app.Id)">@(pins.Contains(app.Id) ? "Unpin" : "Pin +")</button></div>
         <span class="app-status">@app.Status</span>
-        <h3>@(app.Id switch { "arcade-counter" => "CPS Test", "arcade-converter" => "Converter", _ => app.Name })</h3><p>@app.Description</p>
+        <h3>@(app.Id switch { "arcade-counter" => "CPS Test", _ => app.Name })</h3><p>@app.Description</p>
         @if (app.Route != null)
         {
             <a class="tool-action" href="@app.Route">Open app <span aria-hidden="true">↗</span></a>

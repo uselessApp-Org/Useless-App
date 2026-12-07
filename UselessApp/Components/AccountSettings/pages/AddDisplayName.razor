@@ -20,15 +20,17 @@
 <button class="btn btn-primary" @onclick="ChangeDisplayName">Change Display Name</button>
 
 @code {
-    private string newDisplayName;
+    private string newDisplayName = string.Empty;
 
     private async Task ChangeDisplayName()
     {
-        if (!string.IsNullOrWhiteSpace(newDisplayName))
+        if (!string.IsNullOrWhiteSpace(newDisplayName) && DisplayNameService.IsLoggedIn)
         {
             await MongodbUser.ChangeDisplayNameAsync(DisplayNameService.Username, newDisplayName);
              
-            await DisplayNameService.SetDisplayNameAsync(newDisplayName);
+            var randomName = await MongodbUser.GetRandomDisplayNameAsync(DisplayNameService.Username!);
+            await DisplayNameService.SetDisplayNameAsync(newDisplayName, randomName ?? newDisplayName);
+            nav.NavigateTo("/");
             
             //nav.NavigateTo("/account-settings");
           await InvokeAsync(StateHasChanged);

@@ -65,11 +65,17 @@
     private async Task AddUser()
     {
         
-        var createdUser = await MongodbUserService.AddUserAsync(newUser);
-        if (createdUser.Username == "Default")
+        User createdUser;
+        try { createdUser = await MongodbUserService.AddUserAsync(newUser); }
+        catch (InvalidOperationException)
         {
            
             errorMessage = "Username already exists.";
+            return;
+        }
+        catch (ArgumentException)
+        {
+            errorMessage = "Enter a username and password.";
             return;
         }
 
