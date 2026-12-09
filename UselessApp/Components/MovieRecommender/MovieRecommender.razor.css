@@ -1,3 +1,37 @@
+select {
+    display: block;
+    margin: 0 auto;
+    padding: 10px 14px;
+    font-size: 1rem;
+    border: 2px solid var(--line);
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--accent-ink);
+}
+
+.recommend-button {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: black;
+    background: var(--emphasis);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+
+.recommend-button:active {
+    transform: translateY(1px);
+}
+
+.recommend-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
 .tmdb-attribution {
     text-align: center;
     margin-bottom: 20px;
