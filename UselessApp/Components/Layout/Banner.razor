@@ -34,26 +34,50 @@
 </div>
 
 
+
 @code {
     private bool menuOpen = false;
+    private bool isGoogleUser = false;
 
-    private void ToggleMenu()
-    {
-        menuOpen = !menuOpen;
-    }
     protected override void OnInitialized()
     {
         DisplayNameService.OnChange += RefreshUI;
     }
 
+    private void ToggleMenu()
+    {
+        menuOpen = !menuOpen;
+    }
+
     private void RefreshUI()
     {
-        InvokeAsync(StateHasChanged);
+        _ = RefreshUserStateAsync();
     }
-    private void NavigateTo(string url)
+
+    private async Task RefreshUserStateAsync()
     {
-        menuOpen = false;
-        nav.NavigateTo(url);
+        if (!string.IsNullOrEmpty(DisplayNameService.Username))
+        {
+            var user = await MongodbUser.GetByUsernameAsync(
+                DisplayNameService.Username);
+
+            isGoogleUser = !string.IsNullOrEmpty(user?.GoogleId);
+        }
+
+        await InvokeAsync(StateHasChanged);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            if (string.IsNullOrEmpty(DisplayNameService.Username))
+            {
+                await DisplayNameService.LoadUserAsync();
+            }
+
+            await RefreshUserStateAsync();
+        }
     }
 
     private async Task Logout()
@@ -62,31 +86,17 @@
         await DisplayNameService.LogoutAsync();
         nav.NavigateTo("/");
     }
+
+    private async Task LogoutUser()
+    {
+        menuOpen = false;
+        await DisplayNameService.LogoutAsync();
+        nav.NavigateTo("/auth/logout", forceLoad: true);
+    }
+
     public void Dispose()
     {
         DisplayNameService.OnChange -= RefreshUI;
     }
-    private bool isGoogleUser = false;
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (firstRender)
-        {
-            await DisplayNameService.LoadUserAsync();
-
-            if (!string.IsNullOrEmpty(DisplayNameService.Username))
-            {
-                var user = await MongodbUser.GetByUsernameAsync(
-                    DisplayNameService.Username);
-
-                isGoogleUser = !string.IsNullOrEmpty(user?.GoogleId);
-            }
-        }
-    }
-    private async Task LogoutUser()
-    {
-        nav.NavigateTo("/auth/logout", forceLoad: true);
-        await DisplayNameService.LogoutAsync();
-        nav.NavigateTo("/");
-    }
 }
+  
