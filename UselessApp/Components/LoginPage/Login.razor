@@ -36,6 +36,8 @@
             <NotAuthorized>
                 <div class="d-flex gap-2 align-items-center mt-3">
                     <button class="btn btn-primary" @onclick="LoginUser">Login</button>
+                    @*<button class="btn btn-outline-primary" @onclick="LoginGoogle">Sign in with Google</button>
+                    *@
                     <a href="/auth/login" class="btn btn-outline-primary">Sign in with Google</a>
                 </div>
                 <a href="/username-check" class="mt-2 d-block">Forgot Password?</a>
@@ -81,7 +83,12 @@
 
         nav.NavigateTo("/");
     }
+    private async Task LoginGoogle()
+    {
+        nav.NavigateTo("/auth/login", forceLoad: true);
+        
 
+    }
     private void LogoutUser()
     {
         nav.NavigateTo("/auth/logout", forceLoad: true);
