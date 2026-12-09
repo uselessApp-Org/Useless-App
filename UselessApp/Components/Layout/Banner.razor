@@ -1,6 +1,5 @@
 @using UselessApp.Services
 @inject DisplayNameService DisplayNameService
-@inject MongodbUserService MongodbUser
 @inject NavigationManager nav
 @rendermode InteractiveServer
 
@@ -15,14 +14,7 @@
             <div class="user-menu-dropdown">
                 <a class="dropdown-link" href="/profile">Profile</a>
                 <a class="dropdown-link" href="/account-settings">Account Settings</a>
-                @if (isGoogleUser)
-                {
-                    <a class="dropdown-link" @onclick="LogoutUser">Logout</a>
-                }
-                else
-                {
-                    <button class="dropdown-link" @onclick="Logout">Logout</button>
-                }
+                <button class="dropdown-link" @onclick="Logout">Logout</button>
             </div>
         }
     }
@@ -60,33 +52,19 @@
     {
         menuOpen = false;
         await DisplayNameService.LogoutAsync();
-        nav.NavigateTo("/");
+        // Full page load so the server can clear the sign-in cookie
+        nav.NavigateTo("/auth/logout", forceLoad: true);
     }
     public void Dispose()
     {
         DisplayNameService.OnChange -= RefreshUI;
     }
-    private bool isGoogleUser = false;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
         {
             await DisplayNameService.LoadUserAsync();
-
-            if (!string.IsNullOrEmpty(DisplayNameService.Username))
-            {
-                var user = await MongodbUser.GetByUsernameAsync(
-                    DisplayNameService.Username);
-
-                isGoogleUser = !string.IsNullOrEmpty(user?.GoogleId);
-            }
         }
-    }
-    private async Task LogoutUser()
-    {
-        menuOpen = false;
-        await DisplayNameService.LogoutAsync();
-        nav.NavigateTo("/auth/logout", forceLoad: true);
     }
 }

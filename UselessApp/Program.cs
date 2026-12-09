@@ -126,8 +126,11 @@ app.UseAuthorization();
 // ---------------------------
 app.MapGet("/auth/login", () =>
 {
-    var properties = new AuthenticationProperties
+    var properties = new GoogleChallengeProperties
     {
+        // Show Google's account picker instead of silently reusing the last account
+        Prompt = "select_account",
+
         // This forces Google's middleware to hand off to your endpoint after login
         RedirectUri = "/auth/google-callback"
     };

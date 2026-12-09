@@ -89,8 +89,9 @@
         nav.NavigateTo("/auth/login", forceLoad: true);
     }
     
-    private void LogoutUser()
+    private async Task LogoutUser()
     {
+        await DisplayNameService.LogoutAsync();
         nav.NavigateTo("/auth/logout", forceLoad: true);
     }
 }
