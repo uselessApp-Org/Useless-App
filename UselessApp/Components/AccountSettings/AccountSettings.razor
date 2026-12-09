@@ -21,14 +21,17 @@
         <a href="/Displayname">Change Display Name</a>
         @if (isGoogleUser)
         {
-            <a href="/https://www.youtube.com/watch?v=dQw4w9WgXcQ">Change Password</a>
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Change Password</a>
         }
-        <a href="/ChangePassword">Change Password</a>
+        else
+        {
+            <a href="/ChangePassword">Change Password</a>
+        }
     </div>
 </div>
 
 @code {
-        private bool isGoogleUser = false;
+    private bool isGoogleUser = false;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -42,6 +45,7 @@
                     DisplayNameService.Username);
 
                 isGoogleUser = !string.IsNullOrEmpty(user?.GoogleId);
+                await InvokeAsync(StateHasChanged);
             }
         }
     }
