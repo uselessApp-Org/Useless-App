@@ -81,12 +81,12 @@
 
                 isGoogleUser = !string.IsNullOrEmpty(user?.GoogleId);
             }
-        }    
-    } 
+        }
+    }
     private async Task LogoutUser()
     {
         nav.NavigateTo("/auth/logout", forceLoad: true);
-         await DisplayNameService.LogoutAsync();
+        await DisplayNameService.LogoutAsync();
         nav.NavigateTo("/");
     }
 }
