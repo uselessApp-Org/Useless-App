@@ -17,7 +17,7 @@
                 <a class="dropdown-link" href="/account-settings">Account Settings</a>
                 @if (isGoogleUser)
                 {
-                    <a class="dropdown-link" href="/auth/logout">Logout</a>
+                    <a class="dropdown-link" @onclick="LogoutUser">Logout</a>
                 }
                 else
                 {
@@ -81,6 +81,12 @@
 
                 isGoogleUser = !string.IsNullOrEmpty(user?.GoogleId);
             }
-        }
+        }    
+    } 
+    private async Task LogoutUser()
+    {
+        nav.NavigateTo("/auth/logout", forceLoad: true);
+         await DisplayNameService.LogoutAsync();
+        nav.NavigateTo("/");
     }
 }

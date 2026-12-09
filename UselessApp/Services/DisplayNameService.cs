@@ -71,7 +71,5 @@ public class DisplayNameService
         await _session.SetAsync("randomDisplayName", randomDisplayName);
 
         OnChange?.Invoke();
-
-
     }
 }
