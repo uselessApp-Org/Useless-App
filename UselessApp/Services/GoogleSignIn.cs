@@ -22,8 +22,8 @@ public class GoogleSignInService
         //     Console.WriteLine($"Test Message");
         // }
         // Use the Google email or unique identifier as the lookup username key
-        var identifier = principal.FindFirstValue(ClaimTypes.Email) ?? principal.FindFirstValue(ClaimTypes.NameIdentifier);
-        var googleName = principal.FindFirstValue(ClaimTypes.Name);
+        var identifier = principal.FindFirstValue(ClaimTypes.Email) ?? "User Has No Email";
+        var googleID = principal.FindFirstValue(ClaimTypes.NameIdentifier) ?? "This def shouldnt be here";
 
         if (string.IsNullOrEmpty(identifier))
             return (null, false);
@@ -38,7 +38,8 @@ public class GoogleSignInService
             {
                 Username = identifier,
                 Password = string.Empty,
-                DisplayName = string.Empty // Blank signifies they need to set it
+                DisplayName = string.Empty, // Blank signifies they need to set it
+                GoogleId = googleID
             };
             
             await _userService.AddUserAsync(user);
