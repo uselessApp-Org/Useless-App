@@ -85,8 +85,8 @@
     } 
     private async Task LogoutUser()
     {
+        menuOpen = false;
+        await DisplayNameService.LogoutAsync();
         nav.NavigateTo("/auth/logout", forceLoad: true);
-         await DisplayNameService.LogoutAsync();
-        nav.NavigateTo("/");
     }
 }
