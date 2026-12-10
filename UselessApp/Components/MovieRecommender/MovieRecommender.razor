@@ -11,7 +11,7 @@
 
 <h1>Movie Recommender</h1>
 
-<p>Select a genre:</p>
+<h3>Select a genre:</h3>
 
 <select @bind="SelectedGenreID">
     @foreach (var genre in Genres)
@@ -20,7 +20,7 @@
     }
 </select>
 
-<button @onclick="RecommendMovie">
+<button class="recommend-button" @onclick="RecommendMovie">
     Recommend Movie
 </button>
 <div class="movie">

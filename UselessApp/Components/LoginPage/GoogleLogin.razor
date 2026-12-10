@@ -1,0 +1,35 @@
+@page "/google-login-complete"
+
+@using UselessApp.Services
+
+@inject MongodbUserService MongodbUserService
+@inject DisplayNameService DisplayNameService
+@inject NavigationManager Nav
+
+<h3>Signing in...</h3>
+
+@code {
+    [SupplyParameterFromQuery]
+    public string? Username { get; set; }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender || string.IsNullOrEmpty(Username))
+            return;
+
+        var user = await MongodbUserService.GetByUsernameAsync(Username);
+
+        if (user == null)
+            return;
+
+        var randomDisplayName =
+            await MongodbUserService.GetRandomDisplayNameAsync(user.Username);
+
+        await DisplayNameService.SetUserAsync(
+            user.Username,
+            user.DisplayName,
+            randomDisplayName);
+
+        Nav.NavigateTo("/");
+    }
+}

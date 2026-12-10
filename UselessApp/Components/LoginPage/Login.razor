@@ -82,7 +82,12 @@
 
         nav.NavigateTo("/");
     }
+    private async Task LoginGoogle()
+    {
+        nav.NavigateTo("/auth/login", forceLoad: true);
+        
 
+    }
     private void LogoutUser()
     {
         nav.NavigateTo("/auth/logout", forceLoad: true);

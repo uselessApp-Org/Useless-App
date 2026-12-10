@@ -176,7 +176,7 @@ app.MapGet("/auth/google-callback", async (HttpContext context, GoogleSignInServ
         return Results.Redirect($"/AddDisplayName?username={user.Username}");
     }
     //displayNameService.IsLoggedIn = true;
-    return Results.Redirect("/");
+    return Results.Redirect($"/google-login-complete?username={user.Username}");
 });
 
 // ---------------------------
