@@ -35,8 +35,8 @@ public class GeminiService
     public GeminiService(HttpClient httpClient, IConfiguration configuration)
     {
         _httpClient = httpClient;
-        _apiKey = configuration["OpenAI:ApiKey"] 
-            ?? throw new ArgumentNullException("OpenAI API key is not configured.");
+        _apiKey = configuration["Gemini:ApiKey"] 
+            ?? throw new ArgumentNullException("Gemini API key is not configured.");
     }
 
     public async Task<string> GenerateTextAsync(string prompt)

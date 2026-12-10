@@ -1,15 +1,15 @@
 @page "/AskAI"
 @rendermode InteractiveServer
-@inject OpenAIService AiService
+@inject GeminiService GeminiService
 
 <PageTitle>Ask AI</PageTitle>
 <header class="page-heading"><p class="eyebrow">TOOL 05 / ASK THE OVERLORD </p><h1>Ask AI</h1><p>Ask the overlord anything you dare.</p></header>
 
 <div class="mb-3">
-    <textarea @bind="userInput" class="form-control" rows="3" placeholder="Ask the AI something..."></textarea>
+    <textarea @bind="userInput" class="form-control" rows="3" placeholder="Ask Gemini something..."></textarea>
 </div>
 
-<button class="btn btn-primary" @onclick="AskAi" disabled="@isLoading">
+<button class="btn btn-primary" @onclick="AskGemini" disabled="@isLoading">
     @if (isLoading)
     {
         <span class="spinner-border spinner-border-sm" role="status"></span>
@@ -36,7 +36,7 @@
     private string aiResponse = string.Empty;
     private bool isLoading = false;
 
-    private async Task AskAi()
+    private async Task AskGemini()
     {
         if (string.IsNullOrWhiteSpace(userInput)) return;
 
@@ -45,7 +45,7 @@
 
         try
         {
-            aiResponse = await AiService.GenerateTextAsync(userInput);
+            aiResponse = await GeminiService.GenerateTextAsync(userInput);
         }
         catch (Exception ex)
         {
